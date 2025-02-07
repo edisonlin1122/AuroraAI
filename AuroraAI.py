@@ -14,7 +14,7 @@ if not OPENAI_API_KEY:
 client = OpenAI(api_key=OPENAI_API_KEY)
 
 ###########################################################################################
-
+#hi
 conn = sqlite3.connect("aurora_memory.db", check_same_thread=False)
 cursor = conn.cursor()
 

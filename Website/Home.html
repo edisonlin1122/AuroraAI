@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Aurora AI & Chatbox</title>
+  <link rel="stylesheet" href="homestyle.css">
+  <link rel="stylesheet" href="chat.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Koh+Santepheap:wght@100;300;400;700;900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Solway:wght@300;400;500;700;800&family=Zain:ital,wght@0,200;0,300;0,400;0,700;0,800;0,900;1,300;1,400&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- Header Section -->
+  <header>
+    <div class="logo">Aurora AI</div>
+    <nav>
+      <ul>
+        <li><a href="home">Home</a></li>
+        <li><a href="about">About</a></li>
+        <li><a href="contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <!-- right column for character -->
+    <div class="container">
+      <div class="right-column"></div> 
+      
+      <!-- left column for chat -->
+      <div class="left-column">
+        <section class="chatbox">
+          <div class="chat-header" id="chatHeader">Chat</div>
+          
+          <div class="chat-window" id="chatWindow">
+            <ul class="message-list" id="messageList"></ul>
+          </div>
+          
+          <div class="chat-input">
+            <input 
+              type="text" 
+              class="message-input" 
+              id="messageInput" 
+              placeholder="Type your message here"
+            >
+            <button class="send-button" id="sendButton">Send</button>
+          </div>
+        </section>
+      </div>
+  </main>
+
+  <!-- Testing ouo -->
+  <script>
+    // JavaScript to handle messages
+    const sendButton = document.getElementById('sendButton');
+    const messageInput = document.getElementById('messageInput');
+    const messageList = document.getElementById('messageList');
+
+    sendButton.addEventListener('click', sendMessage);
+    messageInput.addEventListener('keypress', (event) => {
+      if (event.key === 'Enter') {
+        sendMessage();
+      }
+    });
+
+    function sendMessage() {
+      const messageText = messageInput.value.trim();
+      if (messageText === '') return;
+
+      const messageItem = document.createElement('li');
+      messageItem.textContent = `User: ${messageText}`;
+      messageItem.classList.add('highlighted', 'user-message');
+      messageList.appendChild(messageItem);
+
+      // AI response
+      const aiMessage = document.createElement('li');
+      aiMessage.textContent = `Aurora: UWU.`; // random input 
+      aiMessage.classList.add('highlighted', 'ai-message');
+      messageList.appendChild(aiMessage);
+
+      messageInput.value = '';
+      messageInput.focus();
+
+      // Allows for scrolling
+      const chatWindow = document.getElementById('chatWindow');
+      chatWindow.scrollTop = chatWindow.scrollHeight;
+    }
+  </script>
+
+</body>
+</html>
+

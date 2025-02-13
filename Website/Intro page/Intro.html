@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aurora</title>
+    <link rel="stylesheet" href="intro.css">
+</head>
+<body>
+    <!-- Aurora Logo -->
+    <div class="logo-container">
+        <img src="logo.png" alt="Aurora Logo" class="logo">
+        <img src="logoframe.png" alt="Aurora Logo Frame" class="logoframe">
+        <img src="border.png" alt="Border" class="border">
+        <!--uses onclick for navigation | <a href></a> could not be used as Enter button would disappear -->
+        <img src="enter.png" alt="button" class="enter-button" onclick="window.location.href='home.html';" style="cursor: pointer;">
+        <!-- Footer -->
+        <footer class="footer">
+        <p>Made with (ﾉ◕ヮ◕)ﾉ*:･ﾟ✧ | Group 5</p>
+        </footer>
+    </div>
+
+    <!-- Rotating dot behind Logo-->
+    <div class="rotating-dots"></div>
+
+    <!-- pretty stars <3 -->
+    <div class="star-container"></div>
+    <!-- Javascript for sparkle animation-->
+    <script>
+        function createStars() {
+            const container = document.querySelector('.star-container');
+
+            for (let i = 0; i < 80; i++) { // Adjust for more/less stars
+                let star = document.createElement('div');
+                star.classList.add('star');
+
+                // Randomize size & blur
+                if (Math.random() > 0.7) {
+                    star.classList.add('large');
+                }
+                if (Math.random() > 0.5) {
+                    star.classList.add('blurry');
+                }
+
+                // Random positions
+                star.style.left = `${Math.random() * 100}vw`;
+                star.style.top = `${Math.random() * 100}vh`;
+
+                // Random twinkle duration
+                star.style.animationDuration = `${Math.random() * 3 + 2}s`;
+
+                container.appendChild(star);
+            }
+        }
+
+        createStars(); // Generate stars when page loads
+    </script>
+
+    
+
+</body>
+</html>

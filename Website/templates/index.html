@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chat with AuroraAI</title>
+    <script>
+        async function sendMessage() {
+            const userInput = document.getElementById("user_input").value;
+            if (!userInput) return;
+
+            // Send user input to Flask backend
+            const response = await fetch("/chat", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ message: userInput })
+            });
+
+            const data = await response.json();
+
+            // Display AI response
+            document.getElementById("response").innerText = data.response;
+
+            // Play the TTS audio if available
+            if (data.audio_url) {
+                document.getElementById("audio").src = data.audio_url;
+                document.getElementById("audio").play();
+            }
+        }
+    </script>
+</head>
+<body>
+    <h1>Chat with AuroraAI</h1>
+    <input type="text" id="user_input" placeholder="Type your message..." required>
+    <button onclick="sendMessage()">Send</button>
+
+    <h3>AI Response:</h3>
+    <p id="response"></p>
+
+    <audio id="audio" controls></audio>
+</body>
+</html>

@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <title>Aurora AI & Chatbox</title>
+  <link rel="shortcut icon" href="{{ url_for('static', filename='images/favicon.ico')}}">
   <link rel="stylesheet" href="{{ url_for('static', filename='css/homestyle.css') }}">
   <link rel="stylesheet" href="{{ url_for('static', filename='css/chat.css') }}">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -18,7 +19,7 @@
       <ul>
         <li><a href="{{ url_for('home') }}">Home</a></li>
         <li><a href="{{ url_for('about') }}">About</a></li>
-        <li><a href="contact">Contact</a></li>
+        <li><a href="{{ url_for('contact')}}">Contact</a></li>
       </ul>
     </nav>
   </header>

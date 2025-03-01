@@ -57,4 +57,18 @@ async function sendMessage() {
     // Allows for scrolling
     const chatWindow = document.getElementById('chatWindow');
     chatWindow.scrollTop = chatWindow.scrollHeight;
+
 }
+
+//show a notifaction after form submission
+function showNotification(event) {
+    event.preventDefault();
+
+    alert("Your message has been successfully submitted! Thank you!")
+
+    document.getElementById("name").value='';
+    document.getElementById("email").value='';
+    document.getElementById("message").value='';
+
+}
+

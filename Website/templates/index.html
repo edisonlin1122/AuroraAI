@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
+    <link rel="shortcut icon" href="{{ url_for('static', filename='images/favicon.ico')}}">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Chat with AuroraAI</title>
     <script>
@@ -37,6 +38,8 @@
     <h3>AI Response:</h3>
     <p id="response"></p>
 
-    <audio id="audio" controls></audio>
+    <audio controls>
+        <source src="{{ url_for('static', filename='aurora_test.mp3') }}?v={{ time.time() }}" type="audio/mp3">
+    </audio>
 </body>
 </html>

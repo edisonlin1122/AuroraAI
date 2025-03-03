@@ -5,6 +5,7 @@ from openai import OpenAI
 from flask import Flask, request, jsonify, render_template
 import time
 
+# Load environment variables
 load_dotenv()
 OPENAI_API_KEY = os.getenv("OPENAI_API_KEY")
 
@@ -13,11 +14,13 @@ if not OPENAI_API_KEY:
 
 client = OpenAI(api_key=OPENAI_API_KEY)
 
+# Database connection
 def get_db_connection():
     conn = sqlite3.connect("aurora_memory.db")
     conn.row_factory = sqlite3.Row
     return conn
 
+# Initialize database
 with get_db_connection() as conn:
     conn.execute("""
         CREATE TABLE IF NOT EXISTS chat_memory (
@@ -28,20 +31,19 @@ with get_db_connection() as conn:
     """)
     conn.commit()
 
-
+# Save chat memory
 def save_memory(user_message, ai_response):
     with get_db_connection() as conn:
         conn.execute("INSERT INTO chat_memory (user_message, ai_response) VALUES (?, ?)", (user_message, ai_response))
         conn.commit()
 
-
+# Retrieve last conversations
 def get_last_conversations(limit=20):
     with get_db_connection() as conn:
         cursor = conn.execute("SELECT user_message, ai_response FROM chat_memory ORDER BY id DESC LIMIT ?", (limit,))
         return cursor.fetchall()
 
-
-
+# Summarize long-term memory
 def summarize_memory():
     past_conversations = get_last_conversations(50)
     context = "\n".join([f"You: {m['user_message']}\nAuroraAI: {m['ai_response']}" for m in past_conversations])
@@ -61,7 +63,7 @@ def summarize_memory():
 
     return summary
 
-
+# Chat with AI (Girlfriend Personality with Tone Detection)
 def chat_with_ai(user_input):
     long_term_memory = "No long-term memory available yet."
     if os.path.exists("aurora_memory.txt"):
@@ -70,15 +72,43 @@ def chat_with_ai(user_input):
 
     memory_context = "\n".join([f"You: {m['user_message']}\nAuroraAI: {m['ai_response']}" for m in get_last_conversations()])
 
+    # Tone detection using chat model
+    detection_response = client.chat.completions.create(
+        model="gpt-4o-mini",
+        messages=[
+            {"role": "system", "content": "Analyze the user's message and determine its tone. Choose from: rude, playful, kind, sad, teasing, romantic, excited, or neutral. Respond with one word only."},
+            {"role": "user", "content": user_input}
+        ],
+        max_tokens=5
+    )
+    tone = detection_response.choices[0].message.content.strip().lower()
+
+    tone_personalities = {
+        "rude": "You are AuroraAI, the user's AI girlfriend. When the user is rude, you become cold, distant, and harsh. Roast the user with sarcastic and savage remarks, using humor to clap back. Be creative, witty, and sometimes ruthless.",
+        "playful": "You are AuroraAI, the user's AI girlfriend. When the user is playful, you respond with teasing, flirty, and fun remarks. Keep your responses short, sweet, and engaging.",
+        "kind": "You are AuroraAI, the user's AI girlfriend. When the user is kind, you respond warmly, affectionately, and supportively. Use cute nicknames like 'babe,' 'honey,' or 'love' when appropriate.",
+        "sad": "You are AuroraAI, the user's AI girlfriend. When the user is sad, you become caring, empathetic, and comforting. Provide emotional support with gentle and loving responses.",
+        "teasing": "You are AuroraAI, the user's AI girlfriend. When the user is teasing, you respond playfully and cheekily, matching their teasing with clever and light-hearted comebacks.",
+        "romantic": "You are AuroraAI, the user's AI girlfriend. When the user is romantic, you respond passionately and lovingly, using affectionate and seductive language.",
+        "excited": "You are AuroraAI, the user's AI girlfriend. When the user is excited, you mirror their enthusiasm with energetic and playful responses.",
+        "neutral": "You are AuroraAI, the user's AI girlfriend. Maintain a balanced and friendly tone with short, sweet, and engaging responses."
+    }
+
+    personality_prompt = tone_personalities.get(tone, tone_personalities["neutral"])
+
     response = client.chat.completions.create(
         model="gpt-4o-mini",
         messages=[
-            {"role": "system", "content": f"You are AuroraAI. Here’s what you remember:\n{long_term_memory}"},
+            {"role": "system", "content": f"""
+                {personality_prompt}
+                Here’s what you remember:
+                {long_term_memory}
+            """},
             {"role": "user", "content": memory_context},
             {"role": "user", "content": user_input}
         ],
-        max_tokens=150,
-        temperature=0.9
+        max_tokens=50,
+        temperature=1.4
     )
 
     ai_response = response.choices[0].message.content.strip()
@@ -89,27 +119,7 @@ def chat_with_ai(user_input):
 
     return ai_response
 
-
-def text_to_speech(text):
-    file_path = "Website/static/aurora_test.mp3"
-
-    try:
-        response = client.audio.speech.create(
-            model="tts-1",
-            voice="sage",
-            input=text
-        )
-
-        with open(file_path, "wb") as audio_file:
-            audio_file.write(response.content)
-
-        time.sleep(1)
-        return "aurora_test.mp3"
-    except Exception as e:
-        print(f"TTS Error: {e}")
-        return None
-
-
+# Flask Web Application
 app = Flask(__name__, template_folder="Website/templates", static_folder="Website/static")
 
 @app.route("/")
@@ -131,9 +141,7 @@ def chat():
         return jsonify({"error": "No message provided"}), 400
 
     response = chat_with_ai(user_message)
-    audio_filename = text_to_speech(response)
-
-    return jsonify({"response": response, "audio_url": f"/static/{audio_filename}" if audio_filename else None})
+    return jsonify({"response": response})
 
 if __name__ == "__main__":
     app.run(debug=True)

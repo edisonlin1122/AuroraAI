@@ -5,7 +5,7 @@ from openai import OpenAI
 from flask import Flask, request, jsonify, render_template
 import time
 
-# Load environment variables
+
 load_dotenv()
 OPENAI_API_KEY = os.getenv("OPENAI_API_KEY")
 
@@ -14,13 +14,11 @@ if not OPENAI_API_KEY:
 
 client = OpenAI(api_key=OPENAI_API_KEY)
 
-# Database connection
 def get_db_connection():
     conn = sqlite3.connect("aurora_memory.db")
     conn.row_factory = sqlite3.Row
     return conn
 
-# Initialize database
 with get_db_connection() as conn:
     conn.execute("""
         CREATE TABLE IF NOT EXISTS chat_memory (
@@ -31,19 +29,16 @@ with get_db_connection() as conn:
     """)
     conn.commit()
 
-# Save chat memory
 def save_memory(user_message, ai_response):
     with get_db_connection() as conn:
         conn.execute("INSERT INTO chat_memory (user_message, ai_response) VALUES (?, ?)", (user_message, ai_response))
         conn.commit()
 
-# Retrieve last conversations
 def get_last_conversations(limit=20):
     with get_db_connection() as conn:
         cursor = conn.execute("SELECT user_message, ai_response FROM chat_memory ORDER BY id DESC LIMIT ?", (limit,))
         return cursor.fetchall()
 
-# Summarize long-term memory
 def summarize_memory():
     past_conversations = get_last_conversations(50)
     context = "\n".join([f"You: {m['user_message']}\nAuroraAI: {m['ai_response']}" for m in past_conversations])
@@ -63,7 +58,6 @@ def summarize_memory():
 
     return summary
 
-# Chat with AI (Girlfriend Personality with Tone Detection)
 def chat_with_ai(user_input):
     long_term_memory = "No long-term memory available yet."
     if os.path.exists("aurora_memory.txt"):
@@ -72,7 +66,6 @@ def chat_with_ai(user_input):
 
     memory_context = "\n".join([f"You: {m['user_message']}\nAuroraAI: {m['ai_response']}" for m in get_last_conversations()])
 
-    # Tone detection using chat model
     detection_response = client.chat.completions.create(
         model="gpt-4o-mini",
         messages=[

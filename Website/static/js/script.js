@@ -3,6 +3,12 @@ const sendButton = document.getElementById('sendButton');
 const messageInput = document.getElementById('messageInput');
 const messageList = document.getElementById('messageList');
 
+// Auto-scrolling - Steven
+const chatWindow = document.getElementById("chatWindow"); 
+
+// Notifies users Aurora is responding - Steven
+const typingIndicator = document.getElementById("typingIndicator");
+
 sendButton.addEventListener('click', sendMessage);
 messageInput.addEventListener('keypress', (event) => {
     if (event.key === 'Enter') {
@@ -10,19 +16,46 @@ messageInput.addEventListener('keypress', (event) => {
     }
 });
 
+// Notifies users Aurora is responding - Steven
+function typeMessage(element, text, delay = 25) { 
+    let i = 0; 
+    element.innerHTML = ""; 
+   
+    function typing() { 
+      if (i < text.length) { 
+        element.innerHTML += text.charAt(i); 
+        autoScroll(); 
+        i++; 
+        setTimeout(typing, delay); 
+      } 
+    } 
+    typing(); 
+} 
+
+// Auto scroll - Steven
+function autoScroll() { 
+    chatWindow.scrollTo({ 
+      top: chatWindow.scrollHeight, 
+      behavior: "smooth", 
+    }); 
+} 
+
 async function sendMessage() {
     const messageText = messageInput.value.trim();
     if (messageText === '') return;
 
+    // Display the user's message
     const messageItem = document.createElement('li');
     messageItem.textContent = `User: ${messageText}`;
     messageItem.classList.add('highlighted', 'user-message');
-    messageList.appendChild(messageItem);
+    messageList.appendChild(messageItem)
+
+    autoScroll(); // Scroll after adding the user message
 
     messageInput.value = '';
     messageInput.focus();
 
-    // send message to Flask backend
+    // Send message to Flask backend
     try {
         const response = await fetch("/chat", {
             method: "POST",
@@ -34,41 +67,47 @@ async function sendMessage() {
 
         const data = await response.json();
 
-        //Display AI response
-        const aiMessage = document.createElement('li');
-        aiMessage.textContent = `Aurora: ${data.response}`;
-        aiMessage.classList.add('highlighted', 'ai-message');
-        messageList.appendChild(aiMessage);
+        // Show the typing indicator
+        typingIndicator.style.display = "inline-block"; 
 
-        // play TTS audio 
-        if (data.audio_url) {
-            const audio = new Audio(data.audio_url);
-            audio.play();
-        } 
+        // Auto scroll
+        autoScroll();
 
-        // auto-scroll chat window
-        const chatWindow = document.getElementById('chatWindow');
-        chatWindow.scrollTop = chatWindow.scrollHeight;
+        // Simulate Aurora's response after a delay
+        setTimeout(() => { 
+            typingIndicator.style.display = "none"; 
+
+            // Create and display AI message
+            const aiMessage = document.createElement('li');
+            aiMessage.textContent = `Aurora: ${data.response}`; // Use response from backend
+            aiMessage.classList.add('highlighted', 'ai-message');
+            messageList.appendChild(aiMessage);
+
+            // play TTS audio 
+            if (data.audio_url) {
+                const audio = new Audio(data.audio_url);
+                audio.play();
+            } 
+
+            // Simulate typing effect for Aurora's response
+            typeMessage(aiMessage, `Aurora: ${data.response}`, 25);  // Using backend response here
+
+            // Auto scroll
+            setTimeout(autoScroll, 500); 
+        }, 800); 
 
     } catch (error) {
-        console.error("Error: ",error);
+        console.error("Error: ", error);
     }
-
-    // Allows for scrolling
-    const chatWindow = document.getElementById('chatWindow');
-    chatWindow.scrollTop = chatWindow.scrollHeight;
-
 }
 
-//show a notifaction after form submission
+// Show a notification after form submission
 function showNotification(event) {
     event.preventDefault();
 
-    alert("Your message has been successfully submitted! Thank you!")
+    alert("Your message has been successfully submitted! Thank you!");
 
-    document.getElementById("name").value='';
-    document.getElementById("email").value='';
-    document.getElementById("message").value='';
-
+    document.getElementById("name").value = '';
+    document.getElementById("email").value = '';
+    document.getElementById("message").value = '';
 }
-

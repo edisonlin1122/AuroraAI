@@ -1,3 +1,4 @@
+
 * {
     margin: 0;
     padding: 0;
@@ -5,7 +6,7 @@
 }
 
 body {
-    font-family:  'Poppins';
+    font-family: 'Poppins';
     background-image: linear-gradient(to bottom, #5987dc, #5f95e4, #68a3eb, #73b1f1, #80bff7, #94c6fa, #a6cdfc, #b6d5ff, #cbd9ff, #ddddff, #ece3ff, #f8e9ff);
     min-height: 100vh;
     display: flex;
@@ -17,7 +18,7 @@ body {
 header {
     display: flex;
     justify-content: space-between;
-    padding: 10px;
+    padding: 20px;
     position: fixed;
     top: 40px;
     width: 100%;
@@ -29,7 +30,13 @@ header {
 header .logo {
     font-size: 20px;
     font-weight: bold;
-    padding-left: 60px; 
+    padding-left: 400px; 
+    margin-top: 4%
+}
+
+nav {
+    margin-right: 1050px;
+    margin-top: 4%
 }
 
 nav ul {
@@ -39,7 +46,7 @@ nav ul {
 }
 
 nav ul li {
-    margin-right: 60px;
+    margin-right: 30px;
 }
 
 nav ul li a {
@@ -48,8 +55,26 @@ nav ul li a {
     text-decoration: none;
 }
 
-
 main {
     padding-top: 80px;
     padding: 40px;
 }
+
+.character {
+    width: 100%;
+    max-width: 950px;
+    height: auto;
+    display: block;
+    margin: 0 auto;
+    position: absolute;
+    bottom: 0;
+    left: 60%;
+    transform: translateX(-50%);
+    transition: all 0.5s ease;
+}
+
+.character:hover {
+    content: url('../images/smile.gif'); 
+}
+
+  

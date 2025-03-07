@@ -7,8 +7,8 @@
   <link rel="stylesheet" href="{{ url_for('static', filename='css/homestyle.css') }}">
   <link rel="stylesheet" href="{{ url_for('static', filename='css/chat.css') }}">
   <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Koh+Santepheap:wght@100;300;400;700;900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Solway:wght@300;400;500;700;800&family=Zain:ital,wght@0,200;0,300;0,400;0,700;0,800;0,900;1,300;1,400&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Koh+Santepheap:wght@100;300;400;700;900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Solway:wght@300;400;500;700;800&family=Zain:ital,wght@0,200;0,300;0,400;0,700;0,800;0,900;1,300;1,400&display=swap" rel="stylesheet">
 </head>
 <body>
 
@@ -27,17 +27,22 @@
   <main>
     <!-- right column for character -->
     <div class="container">
-      <div class="right-column"></div> 
+      <div class="right-column">
+        <img src="../static/images/blink.gif" alt="Character Animation" class="character">
+      </div> 
       
       <!-- left column for chat -->
       <div class="left-column">
         <section class="chatbox">
-          <div class="chat-header" id="chatHeader">Chat</div>
-          
+          <!-- Overlay on top of chatbox -->
+          <div class="chatbox-overlay">
+            <img src="../static/images/chatbox.png" alt="Chatbox Overlay" />
+          </div>
           <div class="chat-window" id="chatWindow">
             <ul class="message-list" id="messageList"></ul>
           </div>
-          
+          <!-- Aurora Typing Indication-->
+          <div id="typingIndicator" class="typing-indicator" style="display: none;"> Aurora is typing...</div> 
           <div class="chat-input">
             <input 
               type="text" 
@@ -46,9 +51,10 @@
               placeholder="Type your message here"
             >
             <button class="send-button" id="sendButton">Send</button>
-          </div>
+        </div>
         </section>
       </div>
+    </div>
   </main>
 
   <!--script.js-->
@@ -57,4 +63,3 @@
 
 </body>
 </html>
-

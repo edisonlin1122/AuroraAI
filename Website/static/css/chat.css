@@ -1,31 +1,40 @@
+.chatbox-overlay {
+  position: fixed;
+  left: 19%;
+  top: 27%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 10;
+  pointer-events: none; 
+}
+
+.chatbox-overlay img {
+  max-width: 200%;
+  height: auto;
+  object-fit: contain;
+}
+
 .chatbox {
-  margin-top: 100px;
-  margin-left: 40px;
-  width: 500px;
-  background-color: #f2f5ff;
+  position: fixed;
+  width: 380px;
+  height: 420px;
   border-radius: 5px;
   display: flex;
   flex-direction: column;
-}
-
-.chat-header {
-  background-color: #6692e4;
-  color: #fff;
-  padding: 10px;
-  font-size: 18px;
-  border-top-left-radius: 5px;
-  border-top-right-radius: 5px;
+  overflow: hidden;
+  left: 20.25%;
+  margin-top: 15%;
 }
 
 .chat-window {
-  height: 400px;
-  overflow-y: scroll;
+  flex-grow: 1;
+  padding: 10px;
   display: flex;
   flex-direction: column;
   gap: 10px;
-  padding: 10px;
-  overflow-x: hidden;
-  word-wrap: break-word;
+  overflow: auto;
+  position: relative;
 }
 
 .message-list {
@@ -36,22 +45,21 @@
   flex-direction: column;
   gap: 10px;
   max-width: 100%;
-  text-align: left; 
+  text-align: left;
 }
 
 .user-message {
   background-color: #fff;
-  text-align: left; 
-  padding: 8px 12px;
+  padding: 4px 8px;
   border-radius: 5px;
-  max-width: 70%;
+  max-width: 60%;
   align-self: flex-end;
   word-wrap: break-word;
   overflow-wrap: break-word;
 }
 
 .ai-message {
-  background-color: #AAC6F9; /* Highlights Ai's response */
+  background-color: #fcedf1; /* Highlights Ai's response */ 
   text-align: left;
   padding: 8px 12px;
   border-radius: 5px;
@@ -63,7 +71,7 @@
   display: flex;
   align-items: center;
   padding: 10px;
-  border-top: 1px solid #ffffff; /* Line to separate chat window  :( */
+  border-top: 1px solid #ffffff;
 }
 
 .message-input {
@@ -76,7 +84,6 @@
 
 .send-button {
   border: none;
-  outline: none;
   background-color: #83aeff;
   color: #fff;
   font-size: 14px;
@@ -88,5 +95,73 @@
   background-color: #6292ec;
 }
 
+/* Aurora typing animation - Steven */
+@keyframes bounce { 
+  0% { 
+    transform: translateY(0px); 
+  } 
+  50% { 
+    transform: translateY(-3px); 
+  } 
+  100% { 
+    transform: translateY(0px); 
+  } 
+} 
+ 
+.bouncy-letter { 
+  display: inline-block; 
+  animation: bounce 0.8s ease-in-out; 
+  opacity: 0; 
+  animation-fill-mode: forwards; 
+} 
+ 
+.bouncy-letter:nth-child(1) { 
+  animation-delay: 0s; 
+} 
+.bouncy-letter:nth-child(2) { 
+  animation-delay: 0.05s; 
+} 
+.bouncy-letter:nth-child(3) { 
+  animation-delay: 0.1s; 
+} 
+.bouncy-letter:nth-child(4) { 
+  animation-delay: 0.15s; 
+} 
+.bouncy-letter:nth-child(5) { 
+  animation-delay: 0.2s; 
+} 
+.bouncy-letter:nth-child(6) { 
+  animation-delay: 0.25s; 
+} 
 
 
+/* Typing Indicator - Steven */
+.typing-indicator { 
+  display: inline-block; 
+  position: relative; 
+  font-size: 14px; 
+  font-weight: bold; 
+  font-style: italic; 
+  color: #ffffff; 
+  text-align: center; 
+  margin-top: 20px; 
+  animation: typingDots 2s infinite ease-in-out; 
+} 
+
+.typing-indicator::after { 
+  content: "(ᗒᗣᗕ)"; 
+  font-size: 14px; 
+  animation: typingDots 2s infinite ease-in-out; 
+} 
+ 
+@keyframes typingDots { 
+  0% { 
+    opacity: 0;
+  } 
+  50% { 
+    opacity: 1;
+  }
+  100% { 
+    opacity: 0;
+  } 
+}

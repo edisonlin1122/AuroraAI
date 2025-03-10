@@ -112,7 +112,6 @@ def chat_with_ai(user_input):
 
     return ai_response
 
-# Flask Web Application
 app = Flask(__name__, template_folder="Website/templates", static_folder="Website/static")
 
 @app.route("/")
@@ -126,6 +125,10 @@ def home():
 @app.route("/about")
 def about():
     return render_template("About.html")
+
+@app.route("/contact")
+def contact():
+    return render_template("Contact.html") 
 
 @app.route("/chat", methods=["POST"])
 def chat():

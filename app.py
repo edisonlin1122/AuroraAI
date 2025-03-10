@@ -112,6 +112,40 @@ def chat_with_ai(user_input):
 
     return ai_response
 
+<<<<<<< HEAD
+=======
+###########################################################################################
+
+def text_to_speech(text):
+    file_path = "Website/static/aurora_test.mp3"
+
+    try: 
+        response = client.audio.speech.create(
+            model="tts-1",
+            voice="sage",
+            input=text
+        )
+
+        with open(file_path, "wb") as audio_file:
+            audio_file.write(response.content)
+
+        time.sleep(1)
+        
+        if os.path.exists(file_path):
+            print(f"TTS File Created: {file_path}")
+        else:
+            print("TTS Failed! OpenAI did not return audio.")
+
+        return "aurora_test.mp3"
+        
+    except Exception as e:
+        print(f"TTS Error: {e}")
+        return None
+
+############################################################################################  
+
+# Flask Web Application
+>>>>>>> 5b14dff4e71475358e6e14b34021e1990f5ace4c
 app = Flask(__name__, template_folder="Website/templates", static_folder="Website/static")
 
 @app.route("/")
@@ -137,7 +171,8 @@ def chat():
         return jsonify({"error": "No message provided"}), 400
 
     response = chat_with_ai(user_message)
-    return jsonify({"response": response})
+    audio_filename = text_to_speech(response)
+    return jsonify({"response": response, "audio_url": f"/static/{audio_filename}"})
 
 if __name__ == "__main__":
     app.run(debug=True)

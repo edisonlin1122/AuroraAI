@@ -112,8 +112,6 @@ def chat_with_ai(user_input):
 
     return ai_response
 
-<<<<<<< HEAD
-=======
 ###########################################################################################
 
 def text_to_speech(text):
@@ -145,7 +143,6 @@ def text_to_speech(text):
 ############################################################################################  
 
 # Flask Web Application
->>>>>>> 5b14dff4e71475358e6e14b34021e1990f5ace4c
 app = Flask(__name__, template_folder="Website/templates", static_folder="Website/static")
 
 @app.route("/")

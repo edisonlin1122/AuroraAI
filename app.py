@@ -117,7 +117,7 @@ def chat_with_ai(user_input):
 ###########################################################################################
 
 def text_to_speech(text):
-    file_path = "Website/static/aurora_test.mp3"
+    file_path = "Website/static/aurora_audio.mp3"
 
     try: 
         response = client.audio.speech.create(
@@ -136,7 +136,7 @@ def text_to_speech(text):
         else:
             print("TTS Failed! OpenAI did not return audio.")
 
-        return "aurora_test.mp3"
+        return "aurora_audio.mp3"
         
     except Exception as e:
         print(f"TTS Error: {e}")
@@ -162,7 +162,15 @@ def about():
 
 @app.route("/contact")
 def contact():
-    return render_template("Contact.html") 
+    return render_template("Contact.html")
+
+@app.route("/delete_audio", methods=["POST"])
+def delete_audio():
+    file_path = "Website/static/aurora_audio.mp3"
+    if os.path.exists(file_path):
+        os.remove(file_path)
+        return jsonify({"status": "delete"}), 200
+    return jsonify({"error": "file not found"}), 404 
 
 @app.route("/chat", methods=["POST"])
 def chat():

@@ -9,6 +9,11 @@ const chatWindow = document.getElementById("chatWindow");
 // Notifies users Aurora is responding - Steven
 const typingIndicator = document.getElementById("typingIndicator");
 
+//stt 
+let isRecording = false;
+const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+const recordButton = document.getElementById('recordButton');
+
 sendButton.addEventListener('click', sendMessage);
 messageInput.addEventListener('keypress', (event) => {
     if (event.key === 'Enter') {
@@ -85,9 +90,22 @@ async function sendMessage() {
 
             // play TTS audio 
             if (data.audio_url) {
-                const audio = new Audio(data.audio_url);
+                const uniqueUrl = data.audio_url + '?t=' + new Date().getTime();
+                const audio = new Audio(uniqueUrl);
+                audio.addEventListener('ended', async() => {
+                    try{
+                        const deleteResponse = await fetch('/delete_audio', { method: 'POST'});
+                        if (deleteResponse.ok) {
+                            console.log('Audio file deleted successfully');
+                        } else {
+                            console.error('Failed to delete audio file');
+                        }
+                    } catch (error) {
+                        console.error('Error while deleting audio file:', error);
+                    }
+                });
                 audio.play();
-            } 
+            }
 
             // Simulate typing effect for Aurora's response
             typeMessage(aiMessage, `Aurora: ${data.response}`, 25);  // Using backend response here
@@ -99,6 +117,47 @@ async function sendMessage() {
     } catch (error) {
         console.error("Error: ", error);
     }
+}
+
+//text to speech function using Web Speech Recognition
+if (SpeechRecognition) {
+    const recognition = new SpeechRecognition();
+    recognition.continuous = false;
+    recognition.lang = 'en-US';
+    recognition.interimResults = false;
+    recognition.maxAlternatives = 1;
+
+
+    recordButton.addEventListener('click', () => {
+        if (!isRecording) {
+            recognition.start();
+            isRecording = true;
+            messageInput.placeholder = "Recording...";
+            recordButton.textContent = "Stop";
+        } else {
+            recognition.stop();
+            reset();
+        }
+    });
+
+    recognition.onresult = (event) => {
+        const transcript = event.results[0][0].transcript;
+        messageInput.value = transcript;
+        reset();
+    };
+
+    recognition.onerror = (event) => {
+        console.error('Speech recognition error:', event.error);
+        reset();
+    };
+} else {
+    console.error("Speech Recognition API not supportws in this browser.");
+}
+
+function reset() {
+    isRecording = false;
+    messageInput.placeholder = "Type your message or click to start recording";
+    recordButton.textContent = "Record";
 }
 
 // Show a notification after form submission

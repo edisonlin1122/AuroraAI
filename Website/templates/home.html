@@ -26,6 +26,9 @@
 
   <main>
     <!-- right column for character -->
+    <div class="game-button-top-left">
+      <button class="game-button" onclick="toggleGameCatalog()">🎮 Game Catalog</button>
+    </div>
     <div class="container">
       <div class="right-column"></div> 
         <img src="../static/images/blink.gif" alt="Character Animation" class="character">
@@ -58,6 +61,16 @@
         </div>
       </div>
   </main>
+
+  <div id="gameCatalog" class="game-catalog" style="display: none">
+    <h2>Game Catalog</h2>
+    <ul class="game-list">
+      <li>Rock Paper Scissors</li>
+      <li>Trivia Quiz</li>
+      <li>Word Guess</li>
+    </ul>
+    <button onclick="toggleGameCatalog()">⬅️ Back to Chat</button>
+  </div>
 
   <!--script.js-->
   <!--this part changed to direct to the script.js-->>

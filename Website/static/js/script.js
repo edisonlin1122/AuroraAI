@@ -1,172 +1,183 @@
 // JavaScript to handle messages
-const sendButton = document.getElementById('sendButton');
-const messageInput = document.getElementById('messageInput');
-const messageList = document.getElementById('messageList');
+const sendButton = document.getElementById("sendButton");
+const messageInput = document.getElementById("messageInput");
+const messageList = document.getElementById("messageList");
 
 // Auto-scrolling - Steven
-const chatWindow = document.getElementById("chatWindow"); 
+const chatWindow = document.getElementById("chatWindow");
 
 // Notifies users Aurora is responding - Steven
 const typingIndicator = document.getElementById("typingIndicator");
 
-//stt 
+//stt
 let isRecording = false;
-const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
-const recordButton = document.getElementById('recordButton');
+const SpeechRecognition =
+  window.SpeechRecognition || window.webkitSpeechRecognition;
+const recordButton = document.getElementById("recordButton");
 
-sendButton.addEventListener('click', sendMessage);
-messageInput.addEventListener('keypress', (event) => {
-    if (event.key === 'Enter') {
-        sendMessage();
-    }
+sendButton.addEventListener("click", sendMessage);
+messageInput.addEventListener("keypress", (event) => {
+  if (event.key === "Enter") {
+    sendMessage();
+  }
 });
 
 // Notifies users Aurora is responding - Steven
-function typeMessage(element, text, delay = 25) { 
-    let i = 0; 
-    element.innerHTML = ""; 
-   
-    function typing() { 
-      if (i < text.length) { 
-        element.innerHTML += text.charAt(i); 
-        autoScroll(); 
-        i++; 
-        setTimeout(typing, delay); 
-      } 
-    } 
-    typing(); 
-} 
+function typeMessage(element, text, delay = 25) {
+  let i = 0;
+  element.innerHTML = "";
+
+  function typing() {
+    if (i < text.length) {
+      element.innerHTML += text.charAt(i);
+      autoScroll();
+      i++;
+      setTimeout(typing, delay);
+    }
+  }
+  typing();
+}
 
 // Auto scroll - Steven
-function autoScroll() { 
-    chatWindow.scrollTo({ 
-      top: chatWindow.scrollHeight, 
-      behavior: "smooth", 
-    }); 
-} 
+function autoScroll() {
+  chatWindow.scrollTo({
+    top: chatWindow.scrollHeight,
+    behavior: "smooth",
+  });
+}
 
 async function sendMessage() {
-    const messageText = messageInput.value.trim();
-    if (messageText === '') return;
+  const messageText = messageInput.value.trim();
+  if (messageText === "") return;
 
-    // Display the user's message
-    const messageItem = document.createElement('li');
-    messageItem.textContent = `User: ${messageText}`;
-    messageItem.classList.add('highlighted', 'user-message');
-    messageList.appendChild(messageItem)
+  // Display the user's message
+  const messageItem = document.createElement("li");
+  messageItem.textContent = `User: ${messageText}`;
+  messageItem.classList.add("highlighted", "user-message");
+  messageList.appendChild(messageItem);
 
-    autoScroll(); // Scroll after adding the user message
+  autoScroll(); // Scroll after adding the user message
 
-    messageInput.value = '';
-    messageInput.focus();
+  messageInput.value = "";
+  messageInput.focus();
 
-    // Send message to Flask backend
-    try {
-        const response = await fetch("/chat", {
-            method: "POST",
-            headers: {
-                "Content-Type": "application/json",
-            },
-            body: JSON.stringify({ message: messageText }),
-        });
+  // Send message to Flask backend
+  try {
+    const response = await fetch("/chat", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({ message: messageText }),
+    });
 
-        const data = await response.json();
+    const data = await response.json();
 
-        // Show the typing indicator
-        typingIndicator.style.display = "inline-block"; 
+    // Show the typing indicator
+    typingIndicator.style.display = "inline-block";
 
-        // Auto scroll
-        autoScroll();
+    // Auto scroll
+    autoScroll();
 
-        // Simulate Aurora's response after a delay
-        setTimeout(() => { 
-            typingIndicator.style.display = "none"; 
+    // Simulate Aurora's response after a delay
+    setTimeout(() => {
+      typingIndicator.style.display = "none";
 
-            // Create and display AI message
-            const aiMessage = document.createElement('li');
-            aiMessage.textContent = `Aurora: ${data.response}`; // Use response from backend
-            aiMessage.classList.add('highlighted', 'ai-message');
-            messageList.appendChild(aiMessage);
+      // Create and display AI message
+      const aiMessage = document.createElement("li");
+      aiMessage.textContent = `Aurora: ${data.response}`; // Use response from backend
+      aiMessage.classList.add("highlighted", "ai-message");
+      messageList.appendChild(aiMessage);
 
-            // play TTS audio 
-            if (data.audio_url) {
-                const uniqueUrl = data.audio_url + '?t=' + new Date().getTime();
-                const audio = new Audio(uniqueUrl);
-                audio.addEventListener('ended', async() => {
-                    try{
-                        const deleteResponse = await fetch('/delete_audio', { method: 'POST'});
-                        if (deleteResponse.ok) {
-                            console.log('Audio file deleted successfully');
-                        } else {
-                            console.error('Failed to delete audio file');
-                        }
-                    } catch (error) {
-                        console.error('Error while deleting audio file:', error);
-                    }
-                });
-                audio.play();
+      // play TTS audio
+      if (data.audio_url) {
+        const uniqueUrl = data.audio_url + "?t=" + new Date().getTime();
+        const audio = new Audio(uniqueUrl);
+        audio.addEventListener("ended", async () => {
+          try {
+            const deleteResponse = await fetch("/delete_audio", {
+              method: "POST",
+            });
+            if (deleteResponse.ok) {
+              console.log("Audio file deleted successfully");
+            } else {
+              console.error("Failed to delete audio file");
             }
+          } catch (error) {
+            console.error("Error while deleting audio file:", error);
+          }
+        });
+        audio.play();
+      }
 
-            // Simulate typing effect for Aurora's response
-            typeMessage(aiMessage, `Aurora: ${data.response}`, 25);  // Using backend response here
+      // Simulate typing effect for Aurora's response
+      typeMessage(aiMessage, `Aurora: ${data.response}`, 25); // Using backend response here
 
-            // Auto scroll
-            setTimeout(autoScroll, 500); 
-        }, 800); 
-
-    } catch (error) {
-        console.error("Error: ", error);
-    }
+      // Auto scroll
+      setTimeout(autoScroll, 500);
+    }, 800);
+  } catch (error) {
+    console.error("Error: ", error);
+  }
 }
 
 //text to speech function using Web Speech Recognition
 if (SpeechRecognition) {
-    const recognition = new SpeechRecognition();
-    recognition.continuous = false;
-    recognition.lang = 'en-US';
-    recognition.interimResults = false;
-    recognition.maxAlternatives = 1;
+  const recognition = new SpeechRecognition();
+  recognition.continuous = false;
+  recognition.lang = "en-US";
+  recognition.interimResults = false;
+  recognition.maxAlternatives = 1;
 
+  recordButton.addEventListener("click", () => {
+    if (!isRecording) {
+      recognition.start();
+      isRecording = true;
+      messageInput.placeholder = "Recording...";
+      recordButton.textContent = "Stop";
+    } else {
+      recognition.stop();
+      reset();
+    }
+  });
 
-    recordButton.addEventListener('click', () => {
-        if (!isRecording) {
-            recognition.start();
-            isRecording = true;
-            messageInput.placeholder = "Recording...";
-            recordButton.textContent = "Stop";
-        } else {
-            recognition.stop();
-            reset();
-        }
-    });
+  recognition.onresult = (event) => {
+    const transcript = event.results[0][0].transcript;
+    messageInput.value = transcript;
+    reset();
+  };
 
-    recognition.onresult = (event) => {
-        const transcript = event.results[0][0].transcript;
-        messageInput.value = transcript;
-        reset();
-    };
-
-    recognition.onerror = (event) => {
-        console.error('Speech recognition error:', event.error);
-        reset();
-    };
+  recognition.onerror = (event) => {
+    console.error("Speech recognition error:", event.error);
+    reset();
+  };
 } else {
-    console.error("Speech Recognition API not supportws in this browser.");
+  console.error("Speech Recognition API not supportws in this browser.");
 }
 
 function reset() {
-    isRecording = false;
-    messageInput.placeholder = "Type your message or click to start recording";
-    recordButton.textContent = "Record";
+  isRecording = false;
+  messageInput.placeholder = "Type your message or click to start recording";
+  recordButton.textContent = "Record";
 }
 
 // Show a notification after form submission
 function showNotification(event) {
-    event.preventDefault();
+  event.preventDefault();
 
-    alert("Your message has been successfully submitted! Thank you!");
+  alert("Your message has been successfully submitted! Thank you!");
 
-    document.getElementById("name").value = '';
-    document.getElementById("email").value = '';
-    document.getElementById("message").value = '';
+  document.getElementById("name").value = "";
+  document.getElementById("email").value = "";
+  document.getElementById("message").value = "";
+}
+
+function toggleGameCatalog() {
+  const chatSection = document.querySelector(".chatbox");
+  const gameCatalog = document.getElementById("gameCatalog");
+
+  const isVisible = gameCatalog.style.display === "block";
+
+  gameCatalog.style.display = isVisible ? "none" : "block";
+  chatSection.style.display = isVisible ? "flex" : "none";
 }

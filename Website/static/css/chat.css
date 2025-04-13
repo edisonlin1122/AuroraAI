@@ -171,26 +171,46 @@
   top: 15%;
   left: 50%;
   transform: translateX(-50%);
-  background-color: #ffffffee;
-  border-radius: 10px;
+  background: linear-gradient(135deg, #a3d5ff, #d6f0ff);
+  border-radius: 12px;
   padding: 30px;
   width: 80%;
   max-width: 500px;
-  box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+  box-shadow: 0 0 20px rgba(100, 200, 255, 0.4);
   z-index: 20;
   text-align: center;
+  color: white;
+  display: none;
+}
+
+.game-catalog h2 {
+  color: white;
 }
 
 .game-list {
   list-style: none;
   padding: 0;
   margin: 20px 0;
+  max-height: 300px;
+  overflow-y: auto;
+  overflow-x: hidden;
 }
 
 .game-list li {
-  margin-bottom: 10px;
+  margin-bottom: 12px;
   font-size: 18px;
   font-weight: bold;
+  background-color: white;
+  padding: 12px;
+  border-radius: 8px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  cursor: pointer;
+  color: #003d66;
+}
+
+.game-list li:hover {
+  transform: scale(1.03);
+  box-shadow: 0 4px 12px rgba(0, 102, 153, 0.2);
 }
 
 .button-wrapper {
@@ -220,4 +240,13 @@
   top: 100px;
   left: 40px;
   z-index: 25;
+  background-color: #4e8cff;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.game-button-top-left:hover {
+  background-color: #3a6cd9;
 }

@@ -181,3 +181,22 @@ function toggleGameCatalog() {
   gameCatalog.style.display = isVisible ? "none" : "block";
   chatSection.style.display = isVisible ? "flex" : "none";
 }
+
+//dropdown menu
+function dropDownFunction() {
+  document.getElementById("settingMenu").classList.toggle("show");
+}
+// close the dropdown menu if the user clicks
+window.onclick = function(event) {
+  if (!event.target.matches('dropdownButton') && !event.target.closest('.drop-wrapper')) {
+      var menu = document.getElementsByClassName('menu');
+      var i;
+
+      for (i = 0; i< menu.length; i++) {
+          var openMenu = menu[i];
+          if (openMenu.classList.contains('show')) {
+              openMenu.classList.remove('show');
+          } 
+      }
+  }
+}

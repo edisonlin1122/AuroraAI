@@ -1,0 +1,43 @@
+:root.light-theme {
+    --bg-gradient: linear-gradient(to bottom,#5987dc, #5f95e4, #68a3eb, #73b1f1, #80bff7, #94c6fa, #a6cdfc, #b6d5ff, #cbd9ff, #ddddff, #ece3ff, #f8e9ff); /*page background*/ 
+    --header: #ffffff; /*header*/ 
+    --footer: #333; /*footer*/
+    --text-primary: #ffffff; /*text color*/
+
+    --bg-chat-button: #83aeff; /*chat send/record button*/ 
+    --bg-button-hover:#6292ec; /*chat send/record button hover*/ 
+    --user-chatbox-bg: #fff; /*user chat message background*/ 
+    --ai-chatbox-bg: #fcedf1; /*ai chat message background*/ 
+    --border-line: #ffffff; /*chat border spreate line*/ 
+    --chat-input-bg:#ffffff; /*chat input bar background color*/ 
+    --chat-input-text: #1a1a1a; /*chat input bar text color*/ 
+    --typing-indicator: #ffffff; /*typing indicator*/  
+
+    --game-catalog-bg: linear-gradient(135deg, #a3d5ff, #d6f0ff); /*game catalog background*/ 
+    --game-catalog-shadow: rgba(100, 200, 255, 0.4); /*game catalog shadow*/ 
+    --game-name-bg: #fff; /*game name background*/ 
+    --game-name: #003d66; /*game name text*/ 
+    --game-box-shadow: rgba(0, 102, 153, 0.2); /*game name box shadow*/ 
+    --game-button: #4e8cff; /*game top left button*/ 
+    --game-button-hover: #3a6cd9; /*game tp left button hover*/ 
+
+    --drop-menu-bg:#8bb4d9; /*drop down menu background*/ 
+    --drop-menu-shadow: rgba(0, 0, 0, 0.2); /*drop down menu shadow*/
+    --switcher-bg: #477db8; /*switcher background*/
+    --switcher-slider:#145DA0; /*drop down menu switcher slider*/ 
+    --drop-menu-divider: rgba(255, 255, 255, 0.4); /*drop down divider*/
+    --drop-menu-text: #fff;
+
+    --about-title: #333; /*about page title*/ 
+    --about-body: #555; /*about page body*/ 
+
+    --contact-form-bg: #fff; /*contact form background*/
+    --contact-form-shadow: rgba(0, 0, 0, 0.1); /*contact form box shadow*/
+    --contact-form-label: #333; /*contact label*/
+    --contact-textarea: #ccc; /*contatc textarea*/
+    --focus-border: #5987dc; /*textarea focus border*/
+    --focus-glow: rgba(89, 135, 220, 0.5); /*textarea focus glow*/
+    --submit-button-bg:#5987dc; /*submit button background*/
+    --submit-button:#fff; /*submit button label color*/
+    --submit-button-hover:#477db8; /*submit button hover*/
+}

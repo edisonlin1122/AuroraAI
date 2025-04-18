@@ -168,8 +168,8 @@
 /* Game Catalog Styles */
 .game-catalog {
   position: absolute;
-  top: 15%;
-  left: 50%;
+  top: 30%;
+  left: 20%;
   transform: translateX(-50%);
   background: linear-gradient(135deg, #a3d5ff, #d6f0ff);
   border-radius: 12px;

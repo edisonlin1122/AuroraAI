@@ -4,6 +4,8 @@ from dotenv import load_dotenv
 from openai import OpenAI
 from flask import Flask, request, jsonify, render_template
 import time
+import subprocess
+import sys
 
 
 load_dotenv()
@@ -178,6 +180,15 @@ def chat():
     response = chat_with_ai(user_message)
     audio_filename = text_to_speech(response)
     return jsonify({"response": response, "audio_url": f"/static/{audio_filename}"})
+
+@app.route("/launch_pong", methods=["POST"])
+def launch_pong():
+    try:
+        python_executable = sys.executable
+        subprocess.Popen([python_executable, "pong.py"])
+        return jsonify({"status": "Pong launched!"}), 200
+    except Exception as e:
+        return jsonify({"error": str(e)}), 500
 
 if __name__ == "__main__":
     app.run(debug=True)

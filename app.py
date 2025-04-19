@@ -34,7 +34,7 @@ def get_last_conversations(limit=20):
         cursor = conn.execute("SELECT user_message, ai_response FROM chat_memory ORDER BY id DESC LIMIT ?", (limit,))
         return cursor.fetchall()
 
-############################################################################################  
+#############################################################################################  
 
 # Flask Web Application
 app = Flask(__name__, template_folder="Website/templates", static_folder="Website/static")

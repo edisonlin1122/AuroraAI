@@ -201,6 +201,7 @@ window.onclick = function(event) {
   }
 }
 
+// For the games catalog
 document.addEventListener("DOMContentLoaded", () => {
   document.querySelectorAll(".game-list li").forEach(item => {
     item.addEventListener("click", () => {

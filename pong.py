@@ -1,4 +1,4 @@
-import pygame
+import pygame # Need PyGame
 import sys
 
 pygame.init()

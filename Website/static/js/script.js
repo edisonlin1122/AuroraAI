@@ -200,3 +200,20 @@ window.onclick = function(event) {
       }
   }
 }
+
+document.addEventListener("DOMContentLoaded", () => {
+  document.querySelectorAll(".game-list li").forEach(item => {
+    item.addEventListener("click", () => {
+      const game = item.textContent.trim();
+
+      if (game === "Pong Game") {
+        fetch('/launch_pong', { method: "POST" })
+          .then(res => res.json())
+          .then(data => {
+            console.log(data.status || data.error);
+          })
+          .catch(err => console.error("Error launching Pong:", err));
+      }
+    });
+  });
+});

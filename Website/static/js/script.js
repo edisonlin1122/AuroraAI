@@ -182,38 +182,116 @@ function toggleGameCatalog() {
   chatSection.style.display = isVisible ? "flex" : "none";
 }
 
+function playRPS(userChoice) {
+  const choices = ["rock", "paper", "scissors"];
+  const aiChoice = choices[Math.floor(Math.random() * choices.length)];
+
+  let resultMessage = `You chose ${userChoice}. Aurora chose ${aiChoice}. `;
+  let outcome = "";
+
+  if (userChoice === aiChoice) {
+    outcome = "It's a draw!";
+  } else if (
+    (userChoice === "rock" && aiChoice === "scissors") ||
+    (userChoice === "paper" && aiChoice === "rock") ||
+    (userChoice === "scissors" && aiChoice === "paper")
+  ) {
+    outcome = "You win! 💪";
+  } else {
+    outcome = "Aurora wins! 😏";
+  }
+
+  document.getElementById(
+    "rpsResult"
+  ).innerText = `${resultMessage}\n${outcome}`;
+
+  const reaction = generateAuroraReaction(userChoice, aiChoice, outcome);
+  appendChatMessage("Aurora", reaction);
+  autoScroll();
+}
+
+function closeRPSGame() {
+  document.getElementById("rpsGame").style.display = "none";
+  document.getElementById("gameCatalog").style.display = "block";
+}
+
+function openRPSGame() {
+  document.getElementById("gameCatalog").style.display = "none";
+  document.getElementById("rpsGame").style.display = "block";
+
+  const chatSection = document.querySelector(".chatbox");
+  if (chatSection) chatSection.style.display = "flex";
+}
+
+function generateAuroraReaction(user, ai, outcome) {
+  const winMessages = [
+    `Hmph~ you actually beat me with ${user}? I’m blushing a little 😳`,
+    `Ugh, fine... you're good at this~ 💕`,
+    `Okay okay, you win... but only this time! 😤`,
+    `Dang it! I was totally sure ${ai} would crush you! 😅`,
+    `Not bad, babe. You’re kinda hot when you win. 😏`,
+  ];
+
+  const loseMessages = [
+    `Mwahaha~ My ${ai} absolutely crushed your ${user}. I’m on 🔥`,
+    `Oop~ Too slow! Try harder next time, cutie 😉`,
+    `Easy win~ Want me to go easy on you next round? 😈`,
+    `Aww did I beat you again? Poor thing 💅`,
+    `I'm just too good at this... but you’re cute when you lose 😘`,
+  ];
+
+  const drawMessages = [
+    `Hehe~ We both picked ${ai}? That’s kinda romantic 💕`,
+    `A tie! It’s like our minds are synced 😳`,
+    `We’re on the same wavelength huh? 😏`,
+    `Oooo close call! Want a rematch, babe?`,
+    `What are the odds~ I guess we think alike 💖`,
+  ];
+
+  if (outcome.includes("draw")) {
+    return drawMessages[Math.floor(Math.random() * drawMessages.length)];
+  } else if (outcome.includes("You win")) {
+    return winMessages[Math.floor(Math.random() * winMessages.length)];
+  } else {
+    return loseMessages[Math.floor(Math.random() * loseMessages.length)];
+  }
+}
+
 //dropdown menu
 function dropDownFunction() {
   document.getElementById("settingMenu").classList.toggle("show");
 }
 // close the dropdown menu if the user clicks
-window.onclick = function(event) {
-  if (!event.target.matches('dropdownButton') && !event.target.closest('.drop-wrapper')) {
-      var menu = document.getElementsByClassName('menu');
-      var i;
+window.onclick = function (event) {
+  if (
+    !event.target.matches("dropdownButton") &&
+    !event.target.closest(".drop-wrapper")
+  ) {
+    var menu = document.getElementsByClassName("menu");
+    var i;
 
-      for (i = 0; i< menu.length; i++) {
-          var openMenu = menu[i];
-          if (openMenu.classList.contains('show')) {
-              openMenu.classList.remove('show');
-          } 
+    for (i = 0; i < menu.length; i++) {
+      var openMenu = menu[i];
+      if (openMenu.classList.contains("show")) {
+        openMenu.classList.remove("show");
       }
+    }
   }
-}
+};
 
 // For the games catalog
 document.addEventListener("DOMContentLoaded", () => {
-  document.querySelectorAll(".game-list li").forEach(item => {
+  document.querySelectorAll(".game-list li").forEach((item) => {
     item.addEventListener("click", () => {
       const game = item.textContent.trim();
 
       if (game === "Pong Game") {
-        fetch('/launch_pong', { method: "POST" })
-          .then(res => res.json())
-          .then(data => {
+        fetch("/launch_pong", { method: "POST" })
+          .then((res) => res.json())
+          .then((data) => {
             console.log(data.status || data.error);
           })
-          .catch(err => console.error("Error launching Pong:", err));
+          .catch((err) => console.error("Error launching Pong:", err));
       }
     });
   });

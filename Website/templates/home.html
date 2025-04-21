@@ -73,6 +73,28 @@
     <button onclick="toggleGameCatalog()">⬅️ Back to Chat</button>
   </div>
 
+  <div id="rpsGame" class="rps-game" style="display: none;">
+    <h2>Rock Paper Scissors</h2>
+    <p>Choose your move:</p>
+    <div class="rps-buttons">
+
+      <button class="rps-choice" onclick="playRPS('Scissors')">
+        <span class="rps-icon">✂</span>
+        <span class="rps-text">Scissors</span>
+      </button>
+      <button class="rps-choice" onclick="playRPS('Rock')">
+        <span class="rps-icon">🪨</span>
+        <span class="rps-text">Rock</span>
+      </button>
+      <button class="rps-choice" onclick="playRPS('Paper')">
+        <span class="rps-icon">📄</span>
+        <span class="rps-text">Paper</span>
+      </button>
+    </div>
+    <div id="rpsResult" style="margin-top: 10px;"></div>
+    <button class="rps-back-button" onclick="closeRPSGame()">⬅️ Back to Game Catalog</button>
+  </div>
+
   <!--script.js-->
   <!--this part changed to direct to the script.js-->>
   <script src="{{ url_for('static', filename='js/script.js') }}"></script>

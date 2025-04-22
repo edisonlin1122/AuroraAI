@@ -296,3 +296,32 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 });
+
+//Theme Switcher
+function themeSwitcher() {
+  const html = document.documentElement;
+  const savedTheme = localStorage.getItem("theme") || "light";
+  
+  applyTheme(savedTheme);
+  
+  const lightThemeRadio = document.getElementById("light-theme");
+  const darkThemeRadio = document.getElementById("dark-theme");
+  
+  if (lightThemeRadio && darkThemeRadio) {
+      if (savedTheme === "dark") darkThemeRadio.checked = true;
+      else lightThemeRadio.checked = true;
+      
+      lightThemeRadio.addEventListener("change", () => applyTheme("light"));
+      darkThemeRadio.addEventListener("change", () => applyTheme("dark"));
+  }
+}
+
+function applyTheme(theme) {
+  const html = document.documentElement;
+  html.classList.remove("light-theme", "dark-theme");
+  html.classList.add(`${theme}-theme`);
+  localStorage.setItem("theme", theme);
+}
+
+// Call this when DOM is loaded
+document.addEventListener("DOMContentLoaded", initializeThemeSwitcher);

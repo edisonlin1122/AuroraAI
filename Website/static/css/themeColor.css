@@ -1,4 +1,4 @@
-:root.light-theme {
+.light-theme {
     --bg-gradient: linear-gradient(to bottom,#5987dc, #5f95e4, #68a3eb, #73b1f1, #80bff7, #94c6fa, #a6cdfc, #b6d5ff, #cbd9ff, #ddddff, #ece3ff, #f8e9ff); /*page background*/ 
     --header: #ffffff; /*header*/ 
     --footer: #333; /*footer*/
@@ -40,4 +40,48 @@
     --submit-button-bg:#5987dc; /*submit button background*/
     --submit-button:#fff; /*submit button label color*/
     --submit-button-hover:#477db8; /*submit button hover*/
+}
+
+.dark-theme {
+    --bg-gradient: linear-gradient(to right top, #1a364e, #19344b, #193148, #182f46, #172d43, #21314a, #2b3450, #363755, #514062, #6e486a, #89516e, #a35c6e);
+    --header: #e9abb1 ; /*header*/ 
+    --footer: #a35c6e; /*footer*/
+    --text-primary: #fff ; /*text color*/
+
+    --bg-chat-button: #41729f; /*chat send/record button*/ 
+    --bg-button-hover: #5885af; /*chat send/record button hover*/ 
+    --user-chatbox-bg: #7B98CC; /*user chat message background*/ 
+    --ai-chatbox-bg: #F5DDE1 ; /*ai chat message background*/ 
+    --border-line: #fff ; /*chat border spreate line*/ 
+    --message-input-bg: #dadaf0; /*chat input bar background color*/ 
+    --message-input-text: black ; /*chat input bar text color*/ 
+    --typing-indicator: #BCBCD2 ; /*typing indicator*/  
+
+    --game-catalog-bg: #2F3552 ; /*game catalog background*/ 
+    --game-catalog-shadow: rgba(124, 137, 180, 0.4); /*game catalog shadow*/ 
+    --game-name-bg: #4F3F61 ; /*game name background*/ 
+    --game-name: #fff ; /*game name text*/ 
+    --game-name-shadow: rgba(0, 102, 153, 0.2) ; /*game name box shadow*/ 
+    --game-button: #4F3F61 ; /*game top left button*/ 
+    --game-button-hover: #554b61; /*game tp left button hover*/ 
+
+    --drop-menu-bg: #2F3552 ; /*drop down menu background*/ 
+    --drop-menu-shadow: rgba(0, 0, 0, 0.2); ; /*drop down menu shadow*/
+    --switcher-bg: #4F3F61 ; /*switcher background*/
+    --switcher-slider: #5a4a6d ; /*drop down menu switcher slider*/ 
+    --drop-menu-divider: #5d526b ; /*drop down divider*/
+    --drop-menu-text: #fff ;
+
+    --about-title: #fff ; /*about page title*/ 
+    --about-body: #BCBCD2 ; /*about page body*/ 
+
+    --contact-form-bg: #2F3552 ; /*contact form background*/
+    --contact-form-shadow: rgba(0, 0, 0, 0.1) ; /*contact form box shadow*/
+    --contact-form-label: #7B98CC ; /*contact label*/
+    --contact-textarea: #BCBCD2 ; /*contatc textarea*/
+    --focus-border: #7B98CC ; /*textarea focus border*/
+    --focus-glow: rgba(111, 80, 153, 0.5) ; /*textarea focus glow*/
+    --submit-button-bg: #4F3F61 ; /*submit button background*/
+    --submit-button: #fff ; /*submit button label color*/
+    --submit-button-hover: #554b61 ; /*submit button hover*/
 }

@@ -182,15 +182,23 @@ def chat():
     audio_filename = text_to_speech(response)
     return jsonify({"response": response, "audio_url": f"/static/{audio_filename}"})
 
-@app.route("/launch_pong", methods=["POST"])
-def launch_pong():
+@app.route("/launchPong", methods=["POST"])
+def launchPong():
     try:
         python_executable = sys.executable
         subprocess.Popen([python_executable, "pong.py"])
         return jsonify({"status": "Pong launched!"}), 200
     except Exception as e:
         return jsonify({"error": str(e)}), 500
-
+    
+@app.route("/launchTugOfWar", methods=["POST"])
+def launchTugOfWar():
+    try:
+        python_executable = sys.executable
+        subprocess.Popen([python_executable, "tugOfWar.py"])
+        return jsonify({"status": "Tug of War launched!"}), 200
+    except Exception as e:
+        return jsonify({"error": str(e)}), 500
 
 if __name__ == "__main__":
     app.run(debug=True)

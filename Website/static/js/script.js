@@ -279,23 +279,35 @@ window.onclick = function (event) {
   }
 };
 
-// For the games catalog
+// For the games catalog that uses PyGame
+// It checks for the user clicking on the list item
 document.addEventListener("DOMContentLoaded", () => {
   document.querySelectorAll(".game-list li").forEach((item) => {
     item.addEventListener("click", () => {
       const game = item.textContent.trim();
 
+      // Fetchs and boots up the pong game and notifies us if there's an error
       if (game === "Pong Game") {
-        fetch("/launch_pong", { method: "POST" })
+        fetch("/launchPong", { method: "POST" })
           .then((res) => res.json())
           .then((data) => {
             console.log(data.status || data.error);
           })
           .catch((err) => console.error("Error launching Pong:", err));
       }
+      // Fetchs and boots up the Tug of War game and notifies us if there's an error
+      if (game === "Tug of War") {
+        fetch("/launchTugOfWar", { method: "POST" })
+          .then((res) => res.json())
+          .then((data) => {
+            console.log(data.status || data.error);
+          })
+          .catch((err) => console.error("Error launching Tug of War:", err));
+      }
     });
   });
 });
+
 
 //Theme Switcher
 function themeSwitcher() {

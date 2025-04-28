@@ -79,19 +79,29 @@
     <p>Choose your move:</p>
     <div class="rps-buttons">
 
-      <button class="rps-choice" onclick="playRPS('Scissors')">
+      <button class="rps-choice" onclick="playRPS('scissors')">
         <span class="rps-icon">✂</span>
         <span class="rps-text">Scissors</span>
       </button>
-      <button class="rps-choice" onclick="playRPS('Rock')">
+      <button class="rps-choice" onclick="playRPS('rock')">
         <span class="rps-icon">🪨</span>
         <span class="rps-text">Rock</span>
       </button>
-      <button class="rps-choice" onclick="playRPS('Paper')">
+      <button class="rps-choice" onclick="playRPS('paper')">
         <span class="rps-icon">📄</span>
         <span class="rps-text">Paper</span>
       </button>
     </div>
+
+    <div id="scoreboard" class="rps-scoreboard">
+      <div class="score-row">
+        <span>🧑 You: <strong id="userScore">0</strong></span>
+        <span>🤖 Aurora: <strong id="auroraScore">0</strong></span>
+        <span>⚖️ Ties: <strong id="tieScore">0</strong></span>
+      </div>
+    </div>
+    
+    
     <div id="rpsResult" style="margin-top: 10px;"></div>
     <button class="rps-back-button" onclick="closeRPSGame()">⬅️ Back to Game Catalog</button>
   </div>

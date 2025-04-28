@@ -186,21 +186,35 @@ function playRPS(userChoice) {
   const choices = ["rock", "paper", "scissors"];
   const aiChoice = choices[Math.floor(Math.random() * choices.length)];
 
-  let resultMessage = `You chose ${userChoice}. Aurora chose ${aiChoice}. `;
+  let resultMessage = `You chose ${userChoice}. Aurora chose ${aiChoice}.`;
   let outcome = "";
 
+  console.log("User picked:", userChoice);
+  console.log("Aurora picked:", aiChoice);
+
+  // ✅ Correct comparison logic
   if (userChoice === aiChoice) {
     outcome = "It's a draw!";
+    tieScore++;
+    userStreak = 0;
+    auroraStreak = 0;
   } else if (
     (userChoice === "rock" && aiChoice === "scissors") ||
     (userChoice === "paper" && aiChoice === "rock") ||
     (userChoice === "scissors" && aiChoice === "paper")
   ) {
     outcome = "You win! 💪";
+    userScore++;
+    userStreak++;
+    auroraStreak = 0;
   } else {
     outcome = "Aurora wins! 😏";
+    auroraScore++;
+    auroraStreak++;
+    userStreak = 0;
   }
 
+  updateScoreboard();
   document.getElementById(
     "rpsResult"
   ).innerText = `${resultMessage}\n${outcome}`;
@@ -224,6 +238,14 @@ function openRPSGame() {
 }
 
 function generateAuroraReaction(user, ai, outcome) {
+  if (userStreak >= 3) {
+    return `Woah, ${userStreak} wins in a row?! Okay, now you're just showing off, babe 😳💖`;
+  }
+
+  if (auroraStreak >= 3) {
+    return `Hehe~ that's ${auroraStreak} wins for me! You're so cute when you lose 😘`;
+  }
+
   const winMessages = [
     `Hmph~ you actually beat me with ${user}? I’m blushing a little 😳`,
     `Ugh, fine... you're good at this~ 💕`,
@@ -308,23 +330,22 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 });
 
-
 //Theme Switcher
 function themeSwitcher() {
   const html = document.documentElement;
   const savedTheme = localStorage.getItem("theme") || "light";
-  
+
   applyTheme(savedTheme);
-  
+
   const lightThemeRadio = document.getElementById("light-theme");
   const darkThemeRadio = document.getElementById("dark-theme");
-  
+
   if (lightThemeRadio && darkThemeRadio) {
-      if (savedTheme === "dark") darkThemeRadio.checked = true;
-      else lightThemeRadio.checked = true;
-      
-      lightThemeRadio.addEventListener("change", () => applyTheme("light"));
-      darkThemeRadio.addEventListener("change", () => applyTheme("dark"));
+    if (savedTheme === "dark") darkThemeRadio.checked = true;
+    else lightThemeRadio.checked = true;
+
+    lightThemeRadio.addEventListener("change", () => applyTheme("light"));
+    darkThemeRadio.addEventListener("change", () => applyTheme("dark"));
   }
 }
 

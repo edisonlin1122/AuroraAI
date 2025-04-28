@@ -110,7 +110,6 @@
   background-color: var(--bg-button-hover);
 }
 
-
 /* Aurora typing animation - Steven */
 @keyframes bounce {
   0% {
@@ -157,7 +156,7 @@
   font-size: 14px;
   font-weight: bold;
   font-style: italic;
-  color: var(--typing-indicator); 
+  color: var(--typing-indicator);
   text-align: center;
   margin-top: 20px;
   animation: typingDots 2s infinite ease-in-out;
@@ -362,4 +361,34 @@
 
 .rps-back-button:hover {
   background-color: #bbb;
+}
+
+.rps-scoreboard {
+  margin-top: 20px;
+  padding: 15px;
+  background-color: #f0f4ff;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  text-align: center;
+  font-size: 16px;
+  font-weight: 600;
+  color: #444;
+  width: 90%;
+  max-width: 400px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.score-row {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  gap: 10px;
+}
+
+.score-row span {
+  background: #ffffff;
+  padding: 8px 12px;
+  border-radius: 8px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1);
 }

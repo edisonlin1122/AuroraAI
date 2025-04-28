@@ -25,20 +25,86 @@
     </nav>
 </header>
 
-<main>
-    <h1>About Us</h1>
-    <p>
-        Welcome to AuroraAI!
-        <br><br>
-        AuroraAI is an emotional chatbot designed to support and accompany users. 
-        <br><br>
-        It engages in meaningful conversations, providing companionship and understanding. With its numerous capabilities like Text-To-Speech, AuroraAI creates a more personal experience, making it feel as if the chatbot is right there with you.
-    </p>
+<!-- About section -->
+<main class="about">
+    <div class="about-container">
+        <div class="about-text">
+            <h1>About Us</h1>
+            <p>
+                AuroraAI is an emotional chatbot designed to support and accompany users. 
+                It engages in meaningful conversations, providing companionship and understanding.
+                With features like Text-To-Speech, AuroraAI creates a more personal experience, 
+                making it feel as if the chatbot is right there with you.
+            </p>
+            <a href="#contact" class="contact-button">Contact</a>
+        </div>
+    </div>
+
+    <!-- Meet the Team section -->
+    <div class="team">
+        <h2>Meet the Team</h2>
+        <div class="team-container">
+            <div class="team-member">
+                <h3>Steven Chiu</h3>
+                <p>Backend Developer</p>
+            </div>
+            <div class="team-member">
+                <h3>Man Leung</h3>
+                <p>Fullstack Developer</p>
+            </div>
+            <div class="team-member">
+                <h3>Candy Chan</h3>
+                <p>Frontend Developer</p>
+            </div>
+            <div class="team-member">
+                <h3>Edison </h3>
+                <p>Fullstack Developer</p>
+            </div>
+        </div>
+    </div>
 </main>
 
+
 <footer>
-    <p>Project by Steven, Candy, Edison, Mina</p>
+    <p>2024-2025
+        Group 5 | Drexel University
+    </p>
 </footer>
+
+<!-- Star Animation -->
+<div class="star-container"></div>
+
+<!-- JavaScript for Sparkle Effect -->
+<script>
+    function createStars() {
+        const container = document.querySelector('.star-container');
+
+        for (let i = 0; i < 80; i++) { // Adjust for more/less stars
+            let star = document.createElement('div');
+            star.classList.add('star');
+
+            // Randomize size & blur
+            if (Math.random() > 0.7) {
+                star.classList.add('large');
+            }
+            if (Math.random() > 0.5) {
+                star.classList.add('blurry');
+            }
+
+            // Random positions
+            star.style.left = `${Math.random() * 100}vw`;
+            star.style.top = `${Math.random() * 100}vh`;
+
+            // Random twinkle duration
+            star.style.animationDuration = `${Math.random() * 3 + 2}s`;
+
+            container.appendChild(star);
+        }
+    }
+
+    createStars(); // Generate stars when page loads
+    
+</script>
 
 </body>
 </html>

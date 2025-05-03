@@ -199,6 +199,15 @@ def launchTugOfWar():
         return jsonify({"status": "Tug of War launched!"}), 200
     except Exception as e:
         return jsonify({"error": str(e)}), 500
+    
+@app.route("/launchClickRunner", methods=["POST"])
+def launchClickRunner():
+    try:
+        python_executable = sys.executable
+        subprocess.Popen([python_executable, "clickRunner.py"])
+        return jsonify({"status": "Click Runner launched!"}), 200
+    except Exception as e:
+        return jsonify({"error": str(e)}), 500
 
 if __name__ == "__main__":
     app.run(debug=True)

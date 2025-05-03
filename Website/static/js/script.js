@@ -412,7 +412,8 @@ document.addEventListener("DOMContentLoaded", () => {
     item.addEventListener("click", () => {
       const game = item.textContent.trim();
 
-      // Fetchs and boots up the pong game and notifies us if there's an error
+    // All the games below are fetched and it's going to prompt a console error if it fails in launching the games
+
       if (game === "Pong Game") {
         fetch("/launchPong", { method: "POST" })
           .then((res) => res.json())
@@ -421,7 +422,7 @@ document.addEventListener("DOMContentLoaded", () => {
           })
           .catch((err) => console.error("Error launching Pong:", err));
       }
-      // Fetchs and boots up the Tug of War game and notifies us if there's an error
+
       if (game === "Tug of War") {
         fetch("/launchTugOfWar", { method: "POST" })
           .then((res) => res.json())
@@ -430,9 +431,19 @@ document.addEventListener("DOMContentLoaded", () => {
           })
           .catch((err) => console.error("Error launching Tug of War:", err));
       }
+
+      if (game === "Click Runner") {
+        fetch("/launchClickRunner", { method: "POST" })
+          .then((res) => res.json())
+          .then((data) => {
+            console.log(data.status || data.error);
+          })
+          .catch((err) => console.error("Error launching Click Runner:", err));
+      }
     });
   });
 });
+
 
 //Theme Switcher
 function themeSwitcher() {

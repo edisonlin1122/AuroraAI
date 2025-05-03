@@ -301,6 +301,110 @@ window.onclick = function (event) {
   }
 };
 
+let secretWord = "";
+let maxAttempts = 6;
+let attemptsLeft = maxAttempts;
+let wordLength = 5;
+
+function openWordGuessGame() {
+  document.getElementById("gameCatalog").style.display = "none";
+  document.getElementById("wordGuessGame").style.display = "block";
+  startNewGame();
+}
+
+function closeWordGuessGame() {
+  document.getElementById("wordGuessGame").style.display = "none";
+  document.getElementById("gameCatalog").style.display = "block";
+}
+
+function startNewGame() {
+  fetch("/get_random_word")
+    .then((response) => response.json())
+    .then((data) => {
+      if (data.word && data.word.length === wordLength) {
+        secretWord = data.word;
+        attemptsLeft = maxAttempts;
+        document.getElementById("guessGrid").innerHTML = "";
+        document.getElementById(
+          "guessResult"
+        ).innerText = `Attempts left: ${attemptsLeft}`;
+        document.getElementById("guessInput").value = "";
+
+        document
+          .getElementById("guessInput")
+          .addEventListener("keypress", function (event) {
+            if (event.key === "Enter") {
+              event.preventDefault();
+              submitGuess();
+            }
+          });
+      } else {
+        document.getElementById("guessResult").innerText =
+          "⚠️ Failed to load a 5-letter word.";
+      }
+    })
+    .catch((error) => {
+      console.error("Error fetching word:", error);
+      document.getElementById("guessResult").innerText =
+        "⚠️ Error loading word.";
+    });
+}
+
+function submitGuess() {
+  const input = document.getElementById("guessInput").value.toLowerCase();
+  document.getElementById("guessInput").value = "";
+  document.getElementById("guessInput").focus();
+
+  if (input.length != wordLength) {
+    alert(`Please enter a ${wordLength}-letter word.`);
+    return;
+  }
+
+  const row = document.createElement("div");
+  row.className = "wordle-row";
+
+  for (let i = 0; i < wordLength; i++) {
+    const tile = document.createElement("div");
+    tile.className = "wordle-tile";
+    tile.textContent = input[i];
+    row.appendChild(tile);
+  }
+
+  document.getElementById("guessGrid").appendChild(row);
+
+  setTimeout(() => {
+    for (let i = 0; i < wordLength; i++) {
+      const tile = row.children[i];
+      setTimeout(() => {
+        if (input[i] === secretWord[i]) {
+          tile.classList.add("correct");
+        } else if (secretWord.includes(input[i])) {
+          tile.classList.add("present");
+        } else {
+          tile.classList.add("absent");
+        }
+      }, i * 300);
+    }
+  }, 100);
+
+  if (input === secretWord) {
+    document.getElementById("guessResult").innerText =
+      "🎉 You guessed the word! You win!";
+    return;
+  }
+
+  attemptsLeft--;
+  if (attemptsLeft <= 0) {
+    document.getElementById(
+      "guessResult"
+    ).innerText = `💀 Out of attempts! The word was "${secretWord}".`;
+  } else {
+    document.getElementById(
+      "guessResult"
+    ).innerText = `Attempts left: ${attemptsLeft}`;
+  }
+}
+
 // For the games catalog that uses PyGame
 // It checks for the user clicking on the list item
 document.addEventListener("DOMContentLoaded", () => {

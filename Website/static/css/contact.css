@@ -5,7 +5,7 @@
 }
 
 body {
-    font-family:  'Poppins';
+    font-family: var(--user-font-family, 'Poppins', sans-serif);
     background-image: var(--bg-gradient);
     min-height: 100vh;
     display: flex;
@@ -32,11 +32,6 @@ header .logo {
     padding-left: 60px; 
 }
 
-header .logo {
-    font-size: 20px;
-    font-weight: bold;
-    padding-left: 60px; 
-}
 
 nav ul {
     display: flex;
@@ -63,7 +58,7 @@ main {
     margin-top: 50px; 
 }
 
-form {
+.contact-form {
     background-color: var(--contact-form-bg);
     padding: 20px;
     border-radius: 8px;
@@ -73,30 +68,34 @@ form {
     margin: 0 auto; 
 }
 
-label {
+.contact-form label {
     font-size: 1.1rem;
     margin-bottom: 8px;
     display: block;
     color: var(--contact-form-label);  
 }
 
-input, textarea {
+.contact-form input, 
+.contact-form textarea {
     width: 100%; 
     padding: 12px;
     margin-bottom: 20px; 
-    border: 2px solid var(--contact-textarea);  
+    border: 2px solid var(--contact-textarea); 
     border-radius: 4px; 
     font-size: 1rem;
     box-sizing: border-box; 
 }
 
-input:focus, textarea:focus {
+
+.contact-form input:focus, 
+.contact-form textarea:focus {
     border-color: var(--focus-border); 
     outline: none; 
     box-shadow: 0 0 5px var(--focus-glow); 
 }
 
-textarea {
+
+.contact-form textarea {
     resize: vertical; 
     min-height: 150px;
 }

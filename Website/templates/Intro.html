@@ -1,6 +1,10 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+    <script>
+        document.documentElement.className = localStorage.getItem('theme') === 'dark' ? 'dark-theme' : 'light-theme';
+    </script>
+
     <meta charset="UTF-8">
     <link rel="shortcut icon" href="{{ url_for('static', filename='images/favicon.ico')}}">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -59,9 +63,14 @@
         }
 
         createStars(); // Generate stars when page loads
-    </script>
 
-    
+        //change theme (background color)
+        window.addEventListener('storage', function(event) {
+            if (event.key === 'theme') {
+                document.documentElement.className = event.newValue + '-theme';
+            }
+        });
+    </script>
 
 </body>
 </html>

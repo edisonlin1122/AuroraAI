@@ -1,3 +1,48 @@
+/* root of font size */
+:root.size-small {
+    --title-size: 18px;
+    --body-size: 12px;
+    --footer-size: 10px;
+}
+
+:root.size-medium {
+    --title-size: 36px;
+    --body-size: 16px;
+    --footer-size: 12px;
+}
+
+:root.size-large {
+    --title-size: 43px;
+    --body-size: 20px;
+    --footer-size: 16px;
+}
+
+/* root of font family */
+:root.font-poppins {
+    --user-font-family: 'Poppins', sans-serif;
+}
+
+:root.font-serif {
+    --user-font-family: 'DM Serif Display', serif;
+}
+
+:root.font-montserrat {
+    --user-font-family: 'Montserrat Alternates', sans-serif;
+}
+
+:root.font-playwrite {
+    --user-font-family: 'Playwrite AU NSW', serif;
+}
+
+:root.font-marck {
+    --user-font-family: 'Marck Script', cursive;
+}
+
+:root.font-pacifico {
+    --user-font-family: 'Pacifico', cursive;
+}
+
+/* root of color theme*/
 .light-theme {
     --bg-gradient: linear-gradient(to bottom,#5987dc, #5f95e4, #68a3eb, #73b1f1, #80bff7, #94c6fa, #a6cdfc, #b6d5ff, #cbd9ff, #ddddff, #ece3ff, #f8e9ff); /*page background*/ 
     --header: #ffffff; /*header*/ 

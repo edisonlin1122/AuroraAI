@@ -6,7 +6,7 @@
 }
 
 body {
-    font-family: 'Poppins';
+    font-family: var(--user-font-family, 'Poppins', sans-serif);
     background-image: var(--bg-gradient);
     min-height: 100vh;
     display: flex;

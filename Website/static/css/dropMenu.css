@@ -5,7 +5,7 @@
     justify-content: center;
     transform: background-color 1s ease;
     color: var(--text-primary);
-    font-family: 'Poppins', sans-serif;
+    font-family: var(--user-font-family, 'Poppins', sans-serif);
 }
 
 .drop-wrapper .dropdown{

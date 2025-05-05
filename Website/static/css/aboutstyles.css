@@ -5,8 +5,8 @@
 }
 
 body {
-    font-family: 'Poppins', sans-serif;
-    background-image: linear-gradient(to bottom, #5987dc, #5f95e4, #68a3eb, #73b1f1, #80bff7, #94c6fa, #a6cdfc, #b6d5ff, #cbd9ff, #ddddff, #ece3ff, #f8e9ff);
+    font-family: var(--user-font-family, 'Poppins', sans-serif);
+    background-image: var(--bg-gradient);
     min-height: 100vh;
     display: flex;
     flex-direction: column;
@@ -23,11 +23,11 @@ header {
     top: 40px;
     width: 100%;
     z-index: 10;
-    color: #fff;
+    color: var(--header);
     align-items: center;
 }
 
-header .AuroraText {
+header .logo {
     font-size: 20px;
     font-weight: bold;
     padding-left: 60px;
@@ -45,7 +45,7 @@ nav ul li {
 
 nav ul li a {
     font-size: 18px;
-    color: #fff;
+    color: var(--text-primary);
     text-decoration: none;
 }
 
@@ -57,25 +57,25 @@ main {
 }
 
 main h1 {
-    font-size: 36px;
+    font-size: var(--title-size);
     font-weight: 600;
-    color: #333;
+    color: var(--about-title);
     margin-bottom: 20px;
 }
 
 main p {
-    font-size: 18px;
+    font-size: var(--body-size);
     line-height: 1.6;
-    color: #555;
+    color: var(--about-body);
     margin-bottom: 40px;
 }
 
 
 footer {
-    font-size: 11px;
+    font-size: var(--footer-size);
     text-align: center;
     padding: 20px;
-    color: #fff;
+    color: var(--footer);
     margin-top: 250px;
 }
 
@@ -135,12 +135,6 @@ footer {
 .contact-button:hover {
     background-color: #70a4dd;
     color: #ffffff;
-}
-
-
-.contact-button:hover {
-    background-color: #70a4dd;
-    color: #ffffff
 }
 
 .about-image img {

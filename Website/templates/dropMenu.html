@@ -1,14 +1,3 @@
-<!DOCTYPE html>
-<html lang="en" class="light-theme">
-<head>
-    <meta charset="UTF-8">
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/dropMenu.css')}}">
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/themeColor.css') }}">
-    <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
-    <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
-    <title>Drop Down Menu</title>
-</head>
-
 <li class="nav-dropdown">
   <div class="drop-wrapper">
     <button onclick="dropDownFunction()" class="dropDownButton">
@@ -46,5 +35,54 @@
     </div>
   </div>
 </li>
-</html>
+
+<script>
+  function initializeThemeSwitcher() {
+      const savedTheme = localStorage.getItem("theme") || "light";
+      
+      // Apply theme immediately
+      applyTheme(savedTheme);
+      
+      // Set up radio buttons if they exist
+      const lightThemeRadio = document.getElementById("light-theme");
+      const darkThemeRadio = document.getElementById("dark-theme");
+      
+      if (lightThemeRadio && darkThemeRadio) {
+          if (savedTheme === "dark") darkThemeRadio.checked = true;
+          else lightThemeRadio.checked = true;
+          
+          lightThemeRadio.addEventListener("change", () => applyTheme("light"));
+          darkThemeRadio.addEventListener("change", () => applyTheme("dark"));
+      }
+  }
+
+  function applyTheme(theme) {
+      const html = document.documentElement;
+      html.classList.remove("light-theme", "dark-theme");
+      html.classList.add(`${theme}-theme`);
+      localStorage.setItem("theme", theme);
+  }
+
+  document.addEventListener('DOMContentLoaded', function() {
+
+    initializeThemeSwitcher();
+
+    const dropDownButton = document.querySelector('.dropDownButton');
+    const settingMenu = document.getElementById('settingMenu');
+    
+    if (dropDownButton && settingMenu) {
+      dropDownButton.addEventListener('click', function(event) {
+        event.stopPropagation();
+        settingMenu.classList.toggle('show');
+      });
+      
+      // Close dropdown when clicking outside
+      document.addEventListener('click', function(event) {
+        if (!event.target.closest('.drop-wrapper')) {
+          settingMenu.classList.remove('show');
+        }
+      });
+    }
+  });
+</script>
   

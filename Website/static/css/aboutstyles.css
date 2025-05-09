@@ -85,23 +85,24 @@ footer {
     justify-content: center;
     align-items: center;
     flex-direction: column;
-    background: #f9f9f9;
+    background: #fff;
 }
 
 .about-container {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    max-width: 600px;
-    padding: 50px;
+    max-width: 1100px;
+    padding: 0px;
     width: 100%;
     gap: 50px;
+    margin-left: 150px;
 }
 
 .about-text {
     flex: 1;
     text-align: left;
-    padding-top: 110px;
+    padding-top: 100px;
     display: flex;
     flex-direction: column;
     align-items: flex-start; 
@@ -109,32 +110,39 @@ footer {
 
 .about-text h1 {
     font-size: 30px;
-    color: #ffffff;
+    color: #fff;
     margin-bottom: 20px;
 }
 
 .about-text p {
-    font-size: 15px;
-    color: #ffffff;
+    font-size: 16px;
+    color: #fff;
     line-height: 1.8;
-    margin-bottom: 30px;
+    margin-bottom: 25px;
 }
 
 .contact-button {
     padding: 12px 30px;
-    background-color: #ffffff;
-    color: #000000;
+    background-color: #fff;
+    color: #70a4dd;
     text-decoration: none;
     font-size: 15px;
     font-weight: 600;
     border-radius: 6px;
     transition: background-color 0.3s ease;
-    margin-top: 10px;
+    margin-top: 15px;
+    margin-bottom: 100px;
 }
 
 .contact-button:hover {
     background-color: #70a4dd;
-    color: #ffffff;
+    color: #fff;
+}
+
+
+.contact-button:hover {
+    background-color: #70a4dd;
+    color: #ffffff
 }
 
 .about-image img {
@@ -153,13 +161,13 @@ footer {
     display: flex;
     justify-content: center;
     flex-wrap: wrap;
-    gap: 50px;
+    gap: 90px;
 }
 
 .team h2 {
     font-size: 30px;
     margin-bottom: 50px;
-    color: #ffffff;
+    color: #fff;
 }
 
 .team-member {
@@ -177,13 +185,13 @@ footer {
 
 .team-member h3 { 
     font-size: 16px;
-    color: #000000;
+    color: #fff;
     margin-bottom: 8px;
 }
 
 .team-member p {
-    font-size: 14px;
-    color: #000000;
+    font-size: 16px;
+    color: #effeff;
 }
 
 .star-container {
@@ -233,4 +241,20 @@ footer {
 
 html, body {
     overflow: hidden;
+}
+
+/* Making chibi float */
+.mascot-float img {
+    width: 100%;
+    max-width: 400px;
+    margin-right: 20px;
+    margin-top: 50px;
+    height: auto;
+    animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+    0%   { transform: translateY(0); }
+    50%  { transform: translateY(-15px); }
+    100% { transform: translateY(0); }
 }

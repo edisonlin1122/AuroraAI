@@ -6,6 +6,7 @@ from flask import Flask, request, jsonify, render_template
 import time
 import subprocess
 import sys
+import random
 
 
 
@@ -181,6 +182,13 @@ def chat():
     response = chat_with_ai(user_message)
     audio_filename = text_to_speech(response)
     return jsonify({"response": response, "audio_url": f"/static/{audio_filename}"})
+
+@app.route("/get_random_word", methods=["GET"])
+def get_random_word():
+    with open("wordlist.sh", "r") as f:
+        words = [line.strip() for line in f if len(line.strip()) == 5]
+    random_word = random.choice(words)
+    return jsonify({"word": random_word})
 
 @app.route("/launchPong", methods=["POST"])
 def launchPong():

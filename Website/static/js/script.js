@@ -329,15 +329,7 @@ function startNewGame() {
           "guessResult"
         ).innerText = `Attempts left: ${attemptsLeft}`;
         document.getElementById("guessInput").value = "";
-
-        document
-          .getElementById("guessInput")
-          .addEventListener("keypress", function (event) {
-            if (event.key === "Enter") {
-              event.preventDefault();
-              submitGuess();
-            }
-          });
+        document.getElementById("guessInput").focus();
       } else {
         document.getElementById("guessResult").innerText =
           "⚠️ Failed to load a 5-letter word.";
@@ -349,6 +341,15 @@ function startNewGame() {
         "⚠️ Error loading word.";
     });
 }
+
+document
+  .getElementById("guessInput")
+  .addEventListener("keypress", function (event) {
+    if (event.key === "Enter") {
+      event.preventDefault();
+      submitGuess();
+    }
+  });
 
 function submitGuess() {
   const input = document.getElementById("guessInput").value.toLowerCase();
@@ -412,7 +413,7 @@ document.addEventListener("DOMContentLoaded", () => {
     item.addEventListener("click", () => {
       const game = item.textContent.trim();
 
-    // All the games below are fetched and it's going to prompt a console error if it fails in launching the games
+      // All the games below are fetched and it's going to prompt a console error if it fails in launching the games
 
       if (game === "Pong Game") {
         fetch("/launchPong", { method: "POST" })
@@ -443,7 +444,6 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 });
-
 
 //Theme Switcher
 function themeSwitcher() {

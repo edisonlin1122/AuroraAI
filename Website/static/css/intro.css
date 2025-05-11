@@ -1,5 +1,5 @@
 body {
-    background-image: var(--bg-gradient);
+    background-image: linear-gradient(to bottom, #527fbe, #6896cf, #70a4dd, #78b1ea, #80bff7);
     color: white;
     height: 100vh;
     display: flex;

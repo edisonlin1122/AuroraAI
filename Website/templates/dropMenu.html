@@ -24,6 +24,21 @@
           </label>
           <span class="slider"></span>
         </div>
+        <h2 class="menu-header-title" style="margin-top: 1.5em;">Overlay Effects</h2>
+        <div class="overlay-effects">
+          <label style="display: block; margin-bottom: 0.4em;">
+            <input type="radio" name="overlayEffect" value="overlay-none" checked>
+            None
+          </label>
+          <label style="display: block; margin-bottom: 0.4em;">
+            <input type="radio" name="overlayEffect" value="overlay-aurora">
+            Aurora
+          </label>
+          <label style="display: block;">
+            <input type="radio" name="overlayEffect" value="overlay-eclipse">
+            Eclipse
+          </label>
+        </div>
       </div>
 
       <div class="menu-divider"></div>
@@ -63,9 +78,29 @@
       localStorage.setItem("theme", theme);
   }
 
+  function applyOverlay(overlay) {
+    const body = document.body;
+    body.classList.remove("overlay-none", "overlay-aurora", "overlay-eclipse");
+    body.classList.add(overlay);
+    localStorage.setItem("overlayEffect", overlay);
+  }
+
+  function initializeOverlay() {
+    const savedOverlay = localStorage.getItem("overlayEffect") || "overlay-none";
+    applyOverlay(savedOverlay);
+
+    const overlayRadios = document.querySelectorAll('input[name="overlayEffect"]');
+    overlayRadios.forEach(radio => {
+      radio.checked = (radio.value === savedOverlay);
+      radio.addEventListener("change", () => applyOverlay(radio.value));
+    });
+  }
+
+
   document.addEventListener('DOMContentLoaded', function() {
 
     initializeThemeSwitcher();
+    initializeOverlay();
 
     const dropDownButton = document.querySelector('.dropDownButton');
     const settingMenu = document.getElementById('settingMenu');

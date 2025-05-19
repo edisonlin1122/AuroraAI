@@ -406,8 +406,6 @@ function submitGuess() {
   }
 }
 
-// For the games catalog that uses PyGame
-// It checks for the user clicking on the list item
 document.addEventListener("DOMContentLoaded", () => {
   document.querySelectorAll(".game-list li").forEach((item) => {
     item.addEventListener("click", () => {

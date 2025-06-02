@@ -1,17 +1,12 @@
 <!DOCTYPE html>
 <html lang="en" class="light-theme size-medium font-poppins">
-<head>
-  
+<head>    
   <meta charset="UTF-8">
   <title>Settings</title>
   <link rel="shortcut icon" href="{{ url_for('static', filename='images/favicon.ico')}}">
-
-  <!-- Stylesheets -->
   <link rel="stylesheet" href="{{ url_for('static', filename='css/dynamicStyles.css') }}">
   <link rel="stylesheet" href="{{ url_for('static', filename='css/dropMenu.css') }}">
   <link rel="stylesheet" href="{{ url_for('static', filename='css/setting.css')}}">
-
-  <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Koh+Santepheap:wght@100;300;400;700;900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Solway:wght@300;400;500;700;800&family=Zain:ital,wght@0,200;0,300;0,400;0,700;0,800;0,900;1,300;1,400&display=swap" rel="stylesheet">
@@ -57,12 +52,21 @@
         <button type="button" class="large-size">Large</button>
       </div>
 
-      <!-- Avatar Style -->
-      <div class="avatarGp">
-        <p class="group-title">Avatar</p>
-        <button type="button" class="avatar-option aurora">Aurora</button>
-        <button type="button" class="avatar-option cat">Cat</button>
-        <button type="button" class="avatar-option dog">Dog</button>
+      <!-- Light Mode Theme -->
+      <div class="lightThemeGp">
+        <p class="group-title">Light Theme</p>
+        <button type="button" class="sky-theme">Sky</button>
+        <button type="button" class="violet-theme">Violet</button>
+        <button type="button" class="matcha-theme">Matcha</button>
+        <button type="button" class="peach-theme">Peach</button>
+        <button type="button" class="rose-theme">Rose</button>
+      </div>
+
+      <!-- Dark Mode Theme -->
+      <div class="darkThemeGp">
+        <p class="group-title">Dark Theme</p>
+        <button type="button" class="space-theme">Space</button>
+        <button type="button" class="sea-theme">Sea</button>
       </div>
 
       <!-- Save Button -->
@@ -71,113 +75,159 @@
   </main>
 
   <footer>
-    <p>Project by Steven, Candy, Edison, Mina</p>
+    <p>2024-2025
+            Group 5 | Drexel University</p>
   </footer>
 
-  <script>
+ <script>
+    function updateHtmlClass(theme, size, font) {
+        const html = document.documentElement;
+        html.className = `${theme} ${size} ${font}`;
+    }
+
     document.addEventListener('DOMContentLoaded', function() {
-  // Apply saved settings on load
-  applySavedSettings();
-  
-  // Setup button groups
-  setupButtonGroups();
-});
-
-function applySavedSettings() {
-  // Font family
-  const savedFont = localStorage.getItem('selectedFontClass');
-  if (savedFont) {
-    document.documentElement.className = document.documentElement.className
-      .replace(/\bfont-\S+/g, '') // Remove all existing font classes
-      .replace(/\blight-theme\b/, 'light-theme') // Keep theme class
-      .replace(/\bsize-\S+/g, ''); // Remove size classes (handled below)
-    document.documentElement.classList.add(savedFont);
-    
-    // Set matching button as selected
-    const fontButtons = document.querySelectorAll('.fontButtonGp button');
-    fontButtons.forEach(btn => {
-      if (btn.classList.contains(savedFont.replace('font-', '') + '-font')) {
-        btn.classList.add('selected');
-      }
+        applyCurrentTheme();
+        applySavedSettings();
+        setupButtonGroups();
     });
-  }
 
-  // Font size
-  const savedSize = localStorage.getItem('selectedFontSize');
-  if (savedSize) {
-    document.documentElement.classList.remove('size-small', 'size-medium', 'size-large');
-    document.documentElement.classList.add(`size-${savedSize}`);
-    
-    // Set matching button as selected
-    const sizeBtn = document.querySelector(`.${savedSize}-size`);
-    if (sizeBtn) sizeBtn.classList.add('selected');
-  }
-}
+    //function that get the classes from local storage and update them 
+    function applyCurrentTheme() {
+        const html = document.documentElement;
+        const isDarkMode = localStorage.getItem('isDarkMode') === 'true';
+        const theme = isDarkMode 
+            ? localStorage.getItem('selectedDarkTheme') || "space-theme"
+            : localStorage.getItem('selectedLightTheme') || "sky-theme";
+        const size = localStorage.getItem('selectedFontSize') || "size-medium";
+        const font = localStorage.getItem('selectedFontClass') || "font-poppins";
+        
+        html.className = `${theme} ${size} ${font}`;
+    }
 
-function setupButtonGroups() {
-  function setupGroup(groupSelector) {
-    const group = document.querySelector(groupSelector);
-    const buttons = group.querySelectorAll('button');
-
-    buttons.forEach(button => {
-      button.addEventListener('click', function() {
-        buttons.forEach(btn => btn.classList.remove('selected'));
-        this.classList.add('selected');
-      });
-    });
-  }
-
-  setupGroup('.fontButtonGp');
-  setupGroup('.fontSizeGp');
-  setupGroup('.avatarGp');
-}
-
-function saveSettings() {
-  const selectedFont = document.querySelector('.fontButtonGp .selected');
-  const selectedSize = document.querySelector('.fontSizeGp .selected');
-
-  if (selectedFont) {
-    const fontClassMap = {
-      "Poppins": "font-poppins",
-      "DM Serif Display": "font-serif",
-      "Montserrat Alternates": "font-montserrat",
-      "Playwrite Australia NSW": "font-playwrite",
-      "Marck Script": "font-marck",
-      "Pacifico": "font-pacifico"
+    // all the setting menu configuration
+    const settingsConfig = {
+        fontFamily: {
+            classes: {
+                "Poppins": "font-poppins",
+                "DM Serif Display": "font-serif",
+                "Montserrat Alternates": "font-montserrat",
+                "Playwrite Australia NSW": "font-playwrite",
+                "Marck Script": "font-marck",
+                "Pacifico": "font-pacifico"
+            },
+            selector: '.fontButtonGp button',
+            storageKey: 'selectedFontClass'
+        },
+        fontSize: {
+            classes: {
+                "Small": "size-small",
+                "Medium": "size-medium",
+                "Large": "size-large"
+            },
+            selector: '.fontSizeGp button',
+            storageKey: 'selectedFontSize'
+        },
+        lightTheme: {
+            classes: {
+                "Sky": "sky-theme",
+                "Violet": "violet-theme",
+                "Matcha": "matcha-theme",
+                "Peach": "peach-theme",
+                "Rose": "rose-theme"
+            },
+            selector: '.lightThemeGp button',
+            storageKey: 'selectedLightTheme'
+        },
+        darkTheme: {
+            classes: {
+                "Space": "space-theme",
+                "Sea": "sea-theme"
+            },
+            selector: '.darkThemeGp button',
+            storageKey: 'selectedDarkTheme'
+        },
     };
 
-    const fontName = selectedFont.textContent.trim();
-    const fontClass = fontClassMap[fontName];
+    // function that get the user input and save them to local storage
+    function saveSettings() {
+        Object.entries(settingsConfig).forEach(([key, config]) => {
+            const selectedBtn = document.querySelector(`${config.selector}.selected`);
+            if (!selectedBtn) return;
 
-    if (fontClass) {
-      // Remove all font classes first
-      document.documentElement.className = document.documentElement.className
-        .replace(/\bfont-\S+/g, '')
-        .replace(/\blight-theme\b/, 'light-theme')
-        .replace(/\bsize-\S+/g, '');
-      
-      document.documentElement.classList.add(fontClass);
-      localStorage.setItem('selectedFontClass', fontClass);
+            // Get the text content from the button's innerHTML or data attribute
+            const label = selectedBtn.textContent.trim() || 
+                         selectedBtn.dataset.themeName || 
+                         selectedBtn.classList.value.match(/(sky|violet|matcha|peach|rose|space|sea)-theme/)?.[0].replace('-theme', '');
+            
+            if (!label) return;
+
+            const selectedClass = config.classes[label];
+            if (!selectedClass) return;
+
+            localStorage.setItem(config.storageKey, selectedClass);
+        });
+
+        // apply changes
+        const isDarkMode = localStorage.getItem('isDarkMode') === 'true';
+        const themeToApply = isDarkMode 
+            ? localStorage.getItem('selectedDarkTheme') || "space-theme"
+            : localStorage.getItem('selectedLightTheme') || "sky-theme";
+        
+        updateHtmlClass(
+            themeToApply,
+            localStorage.getItem('selectedFontSize') || "size-medium",
+            localStorage.getItem('selectedFontClass') || "font-poppins"
+        );
+        
+        alert("Settings Saved!");
     }
-  }
 
-  if (selectedSize) {
-    let sizeClass;
-    if (selectedSize.classList.contains('small-size')) {
-      sizeClass = 'small';
-    } else if (selectedSize.classList.contains('medium-size')) {
-      sizeClass = 'medium';
-    } else if (selectedSize.classList.contains('large-size')) {
-      sizeClass = 'large';
+    // apply saved setting
+    function applySavedSettings() {
+        const isDarkMode = localStorage.getItem('isDarkMode') === 'true';
+        const theme = isDarkMode 
+            ? localStorage.getItem('selectedDarkTheme') || "space-theme"
+            : localStorage.getItem('selectedLightTheme') || "sky-theme";
+        const size = localStorage.getItem('selectedFontSize') || "size-medium";
+        const font = localStorage.getItem('selectedFontClass') || "font-poppins";
+
+        updateHtmlClass(theme, size, font);
+
+        Object.values(settingsConfig).forEach(config => {
+            const savedClass = localStorage.getItem(config.storageKey);
+            if (!savedClass) return;
+
+            const label = Object.keys(config.classes).find(
+                key => config.classes[key] === savedClass
+            );
+
+            if (!label) return;
+
+            const buttons = document.querySelectorAll(config.selector);
+            buttons.forEach(btn => {
+                btn.classList.remove('selected');
+                const btnLabel = btn.textContent.trim() || 
+                                btn.dataset.themeName || 
+                                btn.classList.value.match(/(sky|violet|matcha|peach|rose|space|sea)-theme/)?.[0].replace('-theme', '');
+                if (btnLabel && config.classes[btnLabel] === savedClass) {
+                    btn.classList.add('selected');
+                }
+            });
+        });
     }
-    
-    document.documentElement.classList.remove('size-small', 'size-medium', 'size-large');
-    document.documentElement.classList.add(`size-${sizeClass}`);
-    localStorage.setItem('selectedFontSize', sizeClass);
-  }
 
-  alert("Settings Saved!");
-}
-  </script>
+    // Button react function
+    function setupButtonGroups() {
+        Object.values(settingsConfig).forEach(config => {
+            const buttons = document.querySelectorAll(config.selector);
+            buttons.forEach(button => {
+                button.addEventListener('click', function() {
+                    buttons.forEach(btn => btn.classList.remove('selected'));
+                    this.classList.add('selected');
+                });
+            });
+        });
+    }
+</script>
 </body>
 </html>

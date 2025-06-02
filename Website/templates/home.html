@@ -48,10 +48,21 @@
     <div class="game-button-top-left">
       <button class="game-button" onclick="toggleGameCatalog()">🎮 Game Catalog</button>
     </div>
+
     <div class="container">
-      <div class="right-column"></div> 
-        <img src="../static/images/blink.gif" alt="Character Animation" class="character">
+    <div class="right-column">
+      <img id="mascots" src="../static/images/blink.gif" alt="Character Animation" class="character hoverable">
+
+    <!-- Character/Mascot Selection -->
+      <div class="character-selector">
+        <button class="character-button selected" onclick="changeCharacter('blink.gif', this)">
+          <img src="../static/images/minilogo.png" alt="Regular Version">
+        </button>
+        <button class="character-button" onclick="changeCharacter('float.gif', this)">
+          <img src="../static/images/minilogo.png" alt="Chibi Version">
+        </button>
       </div>
+    </div>
       
       <!-- left column for chat -->
       <div class="left-column">

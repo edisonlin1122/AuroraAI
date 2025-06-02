@@ -50,7 +50,7 @@ nav ul li a {
 
 main {
     text-align: center;
-    color: var(--text-primary);
+    color: var(--setting-text);
     padding-top: 140px;
 }
 
@@ -72,25 +72,26 @@ button {
     border: 2px solid transparent;
     border-radius: 8px;
     background-color: transparent;
-    color: var(--text-primary);
+    color: var(--setting-text);
     cursor: pointer;
     transition: border-color 0.3s, background-color 0.3s; 
 }
 
 button:hover{
-    border-color: white;
-    box-shadow: 0 0 8px white;
+    border-color: var(--button-hover);
+    box-shadow: 0 0 8px var(--button-hover-shadow);
 }
 
 .selected {
-    border-color: white;
-    box-shadow: 0 0 10px white;
-    background-color: rgba(255, 255, 255, 0.1);
+    border-color: var(--selected-border-color);
+    box-shadow: 0 0 10px var(--selected-box-shadow);
+    background-color: var(--selected-bg);
 }
 
 .saveButton {
-    border: 2px solid #6BA5EB;
-    background-color: #6BA5EB;
+    color: var(--save-button-text);
+    border: 2px solid var(--save-button-border);
+    background-color: var(--save-button-bg);
 }
 
 footer {
@@ -133,4 +134,18 @@ footer {
 
 .large-size {
     font-size: 20px;
+}
+
+.themeGp button {
+    width: 125px;
+    height: 125px;
+    border-radius: 50%;
+    padding: 30px 30px;
+    text-align: center;
+    transition-duration: 0.4s;
+}
+
+.themeGp button:hover {
+    border-color: var(--button-hover);
+    box-shadow: 0 0 8px rgba(255, 255, 255, 0.5) ;
 }

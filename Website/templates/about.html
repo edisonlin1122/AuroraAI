@@ -1,6 +1,21 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="light-theme size-medium font-poppins">
 <head>
+    <!-- Dynamically sets theme/font classes based on user preferences (dark/light mode, font size, etc.) -->
+    <script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const html = document.documentElement;
+        const isDarkMode = localStorage.getItem('isDarkMode') === 'true';
+        const theme = isDarkMode 
+            ? localStorage.getItem('selectedDarkTheme') || "space-theme"
+            : localStorage.getItem('selectedLightTheme') || "sky-theme";
+        const size = localStorage.getItem('selectedFontSize') || "size-medium";
+        const font = localStorage.getItem('selectedFontClass') || "font-poppins";
+        
+        html.className = `${theme} ${size} ${font}`;
+    });
+    </script>  
+
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>About AuroraAI</title>

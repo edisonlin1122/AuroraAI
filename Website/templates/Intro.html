@@ -1,8 +1,16 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="light-theme">
 <head>
+    <!-- Dynamically sets theme based on user preferences (dark/light mode) -->
     <script>
-        document.documentElement.className = localStorage.getItem('theme') === 'dark' ? 'dark-theme' : 'light-theme';
+    document.addEventListener('DOMContentLoaded', function() {
+        const html = document.documentElement;
+        const isDarkMode = localStorage.getItem('isDarkMode') === 'true';
+        const theme = isDarkMode 
+            ? localStorage.getItem('selectedDarkTheme') || "space-theme"
+            : localStorage.getItem('selectedLightTheme') || "sky-theme";
+        html.className = `${theme}`;
+    });
     </script>
 
     <meta charset="UTF-8">

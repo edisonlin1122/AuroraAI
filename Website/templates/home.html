@@ -1,27 +1,20 @@
 <!DOCTYPE html>
 <html lang="en" class="light-theme size-medium font-poppins">
 <head>
-
-  <script>
+    <!-- Dynamically sets theme/font classes based on user preferences (dark/light mode, font size, etc.) -->
+    <script>
     document.addEventListener('DOMContentLoaded', function() {
-      const savedFont = localStorage.getItem('selectedFontClass');
-      const savedSize = localStorage.getItem('selectedFontSize');
-      
-      if (savedFont) {
-        document.documentElement.className = document.documentElement.className
-          .replace(/\bfont-\S+/g, '')
-          .replace(/\blight-theme\b/, 'light-theme')
-          .replace(/\bsize-\S+/g, '');
-        document.documentElement.classList.add(savedFont);
-      }
-      
-      if (savedSize) {
-        document.documentElement.classList.remove('size-small', 'size-medium', 'size-large');
-        document.documentElement.classList.add(`size-${savedSize}`);
-      }
+        const html = document.documentElement;
+        const isDarkMode = localStorage.getItem('isDarkMode') === 'true';
+        const theme = isDarkMode 
+            ? localStorage.getItem('selectedDarkTheme') || "space-theme"
+            : localStorage.getItem('selectedLightTheme') || "sky-theme";
+        const size = localStorage.getItem('selectedFontSize') || "size-medium";
+        const font = localStorage.getItem('selectedFontClass') || "font-poppins";
+        
+        html.className = `${theme} ${size} ${font}`;
     });
-  </script>
-
+    </script>  
   <meta charset="UTF-8">
   <title>Aurora AI & Chatbox</title>
   <link rel="shortcut icon" href="{{ url_for('static', filename='images/favicon.ico')}}">

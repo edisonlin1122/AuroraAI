@@ -161,17 +161,15 @@ function reset() {
   recordButton.textContent = "Record";
 }
 
-// Show a notification after form submission
-function showNotification(event) {
-  event.preventDefault();
+sendButton.addEventListener('click', sendMessage);
+messageInput.addEventListener('keypress', (event) => {
+    if (event.key === 'Enter') {
+        sendMessage();
+    }
+});
 
-  alert("Your message has been successfully submitted! Thank you!");
 
-  document.getElementById("name").value = "";
-  document.getElementById("email").value = "";
-  document.getElementById("message").value = "";
-}
-
+// fucntion that show the game catalog 
 function toggleGameCatalog() {
   const chatSection = document.querySelector(".chatbox");
   const gameCatalog = document.getElementById("gameCatalog");
@@ -182,6 +180,7 @@ function toggleGameCatalog() {
   chatSection.style.display = isVisible ? "flex" : "none";
 }
 
+// function for rock paper scissors game
 function playRPS(userChoice) {
   const choices = ["rock", "paper", "scissors"];
   const aiChoice = choices[Math.floor(Math.random() * choices.length)];
@@ -279,28 +278,7 @@ function generateAuroraReaction(user, ai, outcome) {
   }
 }
 
-//dropdown menu
-function dropDownFunction() {
-  document.getElementById("settingMenu").classList.toggle("show");
-}
-// close the dropdown menu if the user clicks
-window.onclick = function (event) {
-  if (
-    !event.target.matches("dropdownButton") &&
-    !event.target.closest(".drop-wrapper")
-  ) {
-    var menu = document.getElementsByClassName("menu");
-    var i;
-
-    for (i = 0; i < menu.length; i++) {
-      var openMenu = menu[i];
-      if (openMenu.classList.contains("show")) {
-        openMenu.classList.remove("show");
-      }
-    }
-  }
-};
-
+// function for Word Guess Game
 let secretWord = "";
 let maxAttempts = 6;
 let attemptsLeft = maxAttempts;
@@ -442,32 +420,3 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 });
-
-//Theme Switcher
-function themeSwitcher() {
-  const html = document.documentElement;
-  const savedTheme = localStorage.getItem("theme") || "light";
-
-  applyTheme(savedTheme);
-
-  const lightThemeRadio = document.getElementById("light-theme");
-  const darkThemeRadio = document.getElementById("dark-theme");
-
-  if (lightThemeRadio && darkThemeRadio) {
-    if (savedTheme === "dark") darkThemeRadio.checked = true;
-    else lightThemeRadio.checked = true;
-
-    lightThemeRadio.addEventListener("change", () => applyTheme("light"));
-    darkThemeRadio.addEventListener("change", () => applyTheme("dark"));
-  }
-}
-
-function applyTheme(theme) {
-  const html = document.documentElement;
-  html.classList.remove("light-theme", "dark-theme");
-  html.classList.add(`${theme}-theme`);
-  localStorage.setItem("theme", theme);
-}
-
-// Call this when DOM is loaded
-document.addEventListener("DOMContentLoaded", initializeThemeSwitcher);

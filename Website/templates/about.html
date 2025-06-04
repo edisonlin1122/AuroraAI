@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="en" class="light-theme size-medium font-poppins">
 <head>
-    //change the html class for theme and font style
-  <script>
+    <!-- Dynamically sets theme/font classes based on user preferences (dark/light mode, font size, etc.) -->
+    <script>
      // Wait until the DOM is fully loaded before executing the function
     document.addEventListener('DOMContentLoaded', function() {
         const html = document.documentElement;
@@ -23,7 +23,7 @@
         // Apply all selected classes (theme, font size, and font family) to the <html> element
         html.className = `${theme} ${size} ${font}`;
     });
-  </script>     
+    </script>     
     
     <!-- Set document encoding and responsive behavior -->
     <meta charset="UTF-8">

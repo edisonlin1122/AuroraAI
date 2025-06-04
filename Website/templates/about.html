@@ -1,96 +1,123 @@
 <!DOCTYPE html>
 <html lang="en" class="light-theme size-medium font-poppins">
 <head>
-    <!-- Dynamically sets theme/font classes based on user preferences (dark/light mode, font size, etc.) -->
-    <script>
+    //change the html class for theme and font style
+  <script>
+     // Wait until the DOM is fully loaded before executing the function
     document.addEventListener('DOMContentLoaded', function() {
         const html = document.documentElement;
+         // Check if dark mode is enabled in local storage
         const isDarkMode = localStorage.getItem('isDarkMode') === 'true';
+
+        // Choose the saved dark or light theme, or default to fallback themes
         const theme = isDarkMode 
             ? localStorage.getItem('selectedDarkTheme') || "space-theme"
             : localStorage.getItem('selectedLightTheme') || "sky-theme";
+        
+        // Retrieve saved font size or default to "size-medium"
         const size = localStorage.getItem('selectedFontSize') || "size-medium";
+
+        // Retrieve saved font family or default to "font-poppins"
         const font = localStorage.getItem('selectedFontClass') || "font-poppins";
         
+        // Apply all selected classes (theme, font size, and font family) to the <html> element
         html.className = `${theme} ${size} ${font}`;
     });
-    </script>  
-
+  </script>     
+    
+    <!-- Set document encoding and responsive behavior -->
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Page title and browser tab icon -->
     <title>About AuroraAI</title>
     <link rel="shortcut icon" href="{{ url_for('static', filename='images/favicon.ico')}}">
+
+    <!-- Link stylesheets for layout and design -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/dynamicStyles.css') }}">
     <link rel="stylesheet" href="{{ url_for('static', filename='css/aboutstyles.css') }}">
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/homestyle.css') }}">
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/chat.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/dropMenu.css') }}">
+
+    <!-- Load fonts from Google for customized typography -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Koh+Santepheap:wght@100;300;400;700;900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Solway:wght@300;400;500;700;800&family=Zain:ital,wght@0,200;0,300;0,400;0,700;0,800;0,900;1,300;1,400&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Koh+Santepheap:wght@100;300;400;700;900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Solway:wght@300;400;500;700;800&family=Zain:ital,wght@0,200;0,300;0,400;0,700;0,800;0,900;1,300;1,400&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Marck+Script&family=Montserrat+Alternates:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Pacifico&family=Playwrite+AU+NSW:wght@100..400&display=swap" rel="stylesheet">
+    
+    <!-- Load Ionicons (icon set) with modern and legacy browser support -->
+    <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+    <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
 </head>
+
 <body>
+    <!-- Top section of the page containing the site title and navigation links -->
+    <header>
+        <div class="AuroraText">Aurora AI</div>
+        <nav>
+            <ul>
+                <li><a href="{{ url_for('home') }}">Home</a></li>
+                <li><a href="{{ url_for('about') }}">About</a></li>
+                {% include 'dropMenu.html' %}
+            </ul>
+        </nav>
+    </header> 
 
-<header>
-    <div class="AuroraText">Aurora AI</div>
-    <nav>
-        <ul>
-            <li><a href="{{ url_for('home') }}">Home</a></li>
-            <li><a href="{{ url_for('about') }}">About</a></li>
-            {% include 'dropMenu.html' %}
-        </ul>
-    </nav>
-</header>
+    <!-- Main container for the About page content -->
+    <main class="about">
+        <div class="about-container">
+            <!-- Left section: text content introducing AuroraAI -->
+            <div class="about-text">
+                <h1>About Us</h1>
+                <p>
+                    AuroraAI is an emotional chatbot designed to support and accompany users. 
+                    It engages in meaningful conversations, providing companionship and understanding.
+                    With features like Text-To-Speech, AuroraAI creates a more personal experience, 
+                    making it feel as if the chatbot is right there with you.
+                </p>
+                <!-- Button linking to the contact page -->
+                <a href="{{ url_for('contact') }}" class="contact-button">Contact</a>
+            </div>
 
-<!-- About section -->
-<main class="about">
-    <div class="about-container">
-        <div class="about-text">
-            <h1>About Us</h1>
-            <p>
-                AuroraAI is an emotional chatbot designed to support and accompany users. 
-                It engages in meaningful conversations, providing companionship and understanding.
-                With features like Text-To-Speech, AuroraAI creates a more personal experience, 
-                making it feel as if the chatbot is right there with you.
-            </p>
-            <a href="../templates/contact.html" class="contact-button">Contact</a>
-        </div>
-        <div class="mascot-float">
-            <img src="../static/images/float.gif" alt="Floating Mascot" class="float-chibi">
-        </div>
-    </div>
-
-    <!-- Meet the Team section -->
-    <div class="team">
-        <h2>Meet the Team</h2>
-        <div class="team-container">
-            <div class="team-member">
-                <h3>Steven Chiu</h3>
-                <p>Backend Developer</p>
-            </div>
-            <div class="team-member">
-                <h3>Man Leung</h3>
-                <p>Fullstack Developer</p>
-            </div>
-            <div class="team-member">
-                <h3>Candy Chan</h3>
-                <p>Frontend Developer</p>
-            </div>
-            <div class="team-member">
-                <h3>Edison </h3>
-                <p>Fullstack Developer</p>
+            <!-- Right section: animated floating mascot image -->
+            <div class="mascot-float">
+                <img src="../static/images/blinkchibi.gif" alt="Floating Mascot" class="blink-chibi">
             </div>
         </div>
-    </div>
-</main>
 
+        <!-- Meet the Team section -->
+        <div class="team">
+            <h2>Meet the Team</h2>
+            <div class="team-container">
+                <div class="team-member">
+                    <h3>Steven Chiu</h3>
+                    <p>Backend Developer</p>
+                </div>
+                <div class="team-member">
+                    <h3>Man Leung</h3>
+                    <p>Fullstack Developer</p>
+                </div>
+                <div class="team-member">
+                    <h3>Candy Chan</h3>
+                    <p>Frontend Developer</p>
+                </div>
+                <div class="team-member">
+                    <h3>Edison </h3>
+                    <p>Fullstack Developer</p>
+                </div>
+            </div>
+        </div>
+    </main>
 
-<footer>
-    <p>2024-2025
-        Group 5 | Drexel University
-    </p>
-</footer>
+    <!-- Footer section at the bottom of the page -->
+    <footer>
+        <p>2024-2025
+            Group 5 | Drexel University
+        </p>
+    </footer>
 
-<!-- Star Animation -->
-<div class="star-container"></div>
+    <!-- Star Animation -->
+    <div class="star-container"></div>
+
 
 <!-- JavaScript for Sparkle Effect -->
 <script>
